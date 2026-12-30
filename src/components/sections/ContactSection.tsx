@@ -32,13 +32,13 @@ const BUDGET_RANGES = [
 
 const BUSINESS_CATEGORIES = [
   "Startup / SaaS",
-  "Retail & E-commerce",
+  "Retail & E-Commerce",
   "Real Estate & Interiors",
   "Healthcare & Clinics",
   "Education & EdTech",
   "Corporate / Enterprise",
   "Local Business / Services",
-  "Creator / Media Brand",
+  "Media & Creator Brand",
 ];
 
 export function ContactSection({
@@ -55,12 +55,10 @@ export function ContactSection({
     services.length > 0
       ? services.map((s) => s.title)
       : [
-          "Website Design & Development",
-          "Search Engine Optimization (SEO)",
+          "Web Development",
           "App Development",
-          "Android & iOS Mobile Applications",
-          "AI Video Creation",
-          "Software Development",
+          "E-Commerce Development",
+          "Search Engine Optimization (SEO)",
           "Digital Marketing",
         ];
 
@@ -106,10 +104,14 @@ export function ContactSection({
   const whatsappDigits =
     settings.whatsappNumber.replace(/\D/g, "") || "919000000000";
   const whatsappUrl = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
-    `Hello ${settings.agencyName}, I would like a free consultation regarding: ${
-      selectedServices.join(", ") || "Digital Services"
+    `Hello ${settings.agencyName}, I would like a quote for: ${
+      selectedServices.join(", ") || "IT & Digital Solutions"
     }.`
   )}`;
+
+  const mapsQuery = encodeURIComponent(
+    `${settings.officeAddress}, ${settings.city}, ${settings.state}, ${settings.country}`
+  );
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -156,313 +158,344 @@ export function ContactSection({
       id="contact-section"
       ref={sectionRef}
       data-nav-theme="dark"
-      className="relative overflow-hidden bg-navy-cinema py-24 sm:py-32 text-white"
+      className="relative overflow-hidden bg-dark-cinema py-24 sm:py-32 text-white"
     >
-      {/* Background atmospheric glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[540px] w-[540px] rounded-full bg-[#4868FF]/20 blur-[140px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-10 right-[-10%] h-[420px] w-[420px] rounded-full bg-[#FFE2B5]/12 blur-[120px]"
+        className="pointer-events-none absolute -bottom-24 right-[-10%] h-[500px] w-[500px] rounded-full bg-[#FF5100]/22 blur-[140px]"
       />
 
       <div className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 space-y-16">
-        {/* Top Glowing Circular Ring + Final Cinematic CTA */}
+        {/* Top Split: Contact Info + 3D Orbital Stage */}
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6 space-y-6">
-            <span className="inline-block rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FFE2B5]">
-              Start Your Next Chapter
+            <span className="inline-block rounded-full border border-[#FF5100]/35 bg-[#FF5100]/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF7020]">
+              Contact &amp; Lead Generation
             </span>
 
-            <h2 className="font-display text-4xl sm:text-6xl lg:text-[4.2rem] font-light tracking-[-0.035em] leading-[1.02]">
-              Your Next Big Idea{" "}
-              <span className="font-medium text-gradient-champagne">
-                Starts Here.
-              </span>
+            <h2 className="font-display text-4xl sm:text-6xl lg:text-[4.2rem] font-medium tracking-[-0.035em] leading-[1.02]">
+              Let&apos;s Build Something{" "}
+              <span className="text-gradient-orange">Extraordinary.</span>
             </h2>
 
-            <p className="text-lg sm:text-xl text-[#C5C7D0]">
-              Let&apos;s build something extraordinary together.
+            <p className="text-base sm:text-lg text-[#A1A1A1] max-w-xl leading-relaxed">
+              Share your project goals with our engineering team in Ongole or
+              connect immediately via WhatsApp, phone, or email.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <MagneticButton
                 href="#enquiry-form"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#080C26] transition-colors hover:bg-[#FFE2B5]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#FF5100] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_34px_-10px_rgba(255,81,0,0.65)] transition hover:bg-[#FF7020]"
               >
-                <span>Get a Free Consultation</span>
+                <span>Request a Quote</span>
               </MagneticButton>
 
               <MagneticButton
                 href={whatsappUrl}
                 external
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-sm font-medium text-white backdrop-blur-md transition-colors hover:bg-[#4868FF]"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-medium text-white backdrop-blur-md transition hover:border-[#FF5100] hover:bg-white/10"
               >
-                <MessageCircle className="h-4 w-4 text-[#FFE2B5]" />
-                <span>Contact Us on WhatsApp</span>
+                <MessageCircle className="h-4 w-4 text-[#FF7020]" />
+                <span>WhatsApp Chat</span>
               </MagneticButton>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 text-xs text-[#C5C7D0]">
-              <div className="rounded-2xl glass-dark p-4 space-y-1">
-                <MapPin className="h-4 w-4 text-[#FFE2B5]" />
-                <div className="font-semibold text-white">Location</div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 text-xs text-[#A1A1A1]">
+              <div className="rounded-2xl border border-white/10 bg-[#111111] p-4 space-y-1.5">
+                <MapPin className="h-4 w-4 text-[#FF5100]" />
+                <div className="font-semibold text-white">Office Location</div>
                 <p>
                   {settings.officeAddress}, {settings.city}, {settings.state},{" "}
                   {settings.country}
                 </p>
               </div>
 
-              <div className="rounded-2xl glass-dark p-4 space-y-1">
-                <Phone className="h-4 w-4 text-[#4868FF]" />
-                <div className="font-semibold text-white">Phone</div>
-                <a
-                  href={`tel:${settings.phone}`}
-                  className="hover:text-white block"
-                >
+              <a
+                href={`tel:${settings.phone}`}
+                className="rounded-2xl border border-white/10 bg-[#111111] p-4 space-y-1.5 transition hover:border-[#FF5100]/60"
+              >
+                <Phone className="h-4 w-4 text-[#FF7020]" />
+                <div className="font-semibold text-white">Click to Call</div>
+                <span className="block text-[#A1A1A1] hover:text-white">
                   {settings.phone}
-                </a>
-              </div>
+                </span>
+              </a>
 
-              <div className="rounded-2xl glass-dark p-4 space-y-1">
-                <Mail className="h-4 w-4 text-[#F5D6C4]" />
-                <div className="font-semibold text-white">Email</div>
-                <a
-                  href={`mailto:${settings.contactEmail}`}
-                  className="hover:text-white block break-all"
-                >
+              <a
+                href={`mailto:${settings.contactEmail}`}
+                className="rounded-2xl border border-white/10 bg-[#111111] p-4 space-y-1.5 transition hover:border-[#FF5100]/60"
+              >
+                <Mail className="h-4 w-4 text-[#FF5100]" />
+                <div className="font-semibold text-white">Email Us</div>
+                <span className="block break-all text-[#A1A1A1] hover:text-white">
                   {settings.contactEmail}
-                </a>
-              </div>
+                </span>
+              </a>
             </div>
           </div>
 
-          {/* 3D Glowing Ring & Reflection */}
           <div className="lg:col-span-6">
             <ServiceShowcaseStage
               variant="ring"
               scrollProgress={scrollProgress}
               theme="dark"
-              className="h-[340px] sm:h-[420px] lg:h-[460px]"
+              className="h-[320px] sm:h-[400px] lg:h-[440px]"
             />
           </div>
         </div>
 
-        {/* Project Enquiry Form */}
-        <div
-          id="enquiry-form"
-          className="rounded-[2.25rem] glass-dark p-6 sm:p-10 lg:p-12"
-        >
-          {submitted ? (
-            <div className="py-10 text-center space-y-4">
-              <CheckCircle2 className="mx-auto h-12 w-12 text-[#FFE2B5]" />
-              <h3 className="font-display text-3xl font-medium text-white">
-                Enquiry Received
-              </h3>
-              <p className="mx-auto max-w-lg text-sm text-[#C5C7D0]">
-                Thank you, {fullName}. Your project brief has been saved
-                securely for our {settings.city} team. You can also continue the
-                conversation immediately on WhatsApp.
-              </p>
-              <div className="flex flex-wrap justify-center gap-3 pt-2">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-semibold text-[#080C26]"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>Continue on WhatsApp</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSubmitted(false);
-                    setDescription("");
-                  }}
-                  className="rounded-full border border-white/20 px-6 py-3 text-xs font-medium text-white hover:bg-white/10"
-                >
-                  Submit Another Enquiry
-                </button>
-              </div>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between border-b border-white/10 pb-5">
-                <div>
-                  <h3 className="font-display text-2xl sm:text-3xl font-light text-white">
-                    Project Enquiry Brief
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#C5C7D0]">
-                    Select one or multiple services and share your goals.
-                  </p>
-                </div>
-                <span className="text-[11px] uppercase tracking-[0.2em] text-[#FFE2B5]">
-                  WEBTEAMSERVICES · {settings.city}
-                </span>
-              </div>
-
-              {/* Honeypot field */}
-              <input
-                type="text"
-                tabIndex={-1}
-                autoComplete="off"
-                value={websiteHoneypot}
-                onChange={(e) => setWebsiteHoneypot(e.target.value)}
-                className="hidden"
-                aria-hidden="true"
-              />
-
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                <label className="space-y-2 text-xs font-medium text-[#C5C7D0]">
-                  <span>Full Name *</span>
-                  <input
-                    required
-                    type="text"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    placeholder="Your full name"
-                    className="w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#4868FF] focus:outline-none"
-                  />
-                </label>
-
-                <label className="space-y-2 text-xs font-medium text-[#C5C7D0]">
-                  <span>Phone Number *</span>
-                  <input
-                    required
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+91 90000 00000"
-                    className="w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#4868FF] focus:outline-none"
-                  />
-                </label>
-
-                <label className="space-y-2 text-xs font-medium text-[#C5C7D0]">
-                  <span>Email Address *</span>
-                  <input
-                    required
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@company.com"
-                    className="w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#4868FF] focus:outline-none"
-                  />
-                </label>
-
-                <label className="space-y-2 text-xs font-medium text-[#C5C7D0]">
-                  <span>Company Name</span>
-                  <input
-                    type="text"
-                    value={company}
-                    onChange={(e) => setCompany(e.target.value)}
-                    placeholder="Organization or brand name"
-                    className="w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#4868FF] focus:outline-none"
-                  />
-                </label>
-
-                <label className="space-y-2 text-xs font-medium text-[#C5C7D0]">
-                  <span>Business Category</span>
-                  <select
-                    value={businessCategory}
-                    onChange={(e) => setBusinessCategory(e.target.value)}
-                    className="w-full rounded-2xl border border-white/15 bg-[#0F1436] px-4 py-3 text-sm text-white focus:border-[#4868FF] focus:outline-none"
-                  >
-                    {BUSINESS_CATEGORIES.map((cat) => (
-                      <option key={cat} value={cat}>
-                        {cat}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-
-                <label className="space-y-2 text-xs font-medium text-[#C5C7D0]">
-                  <span>Estimated Budget *</span>
-                  <select
-                    value={budget}
-                    onChange={(e) => setBudget(e.target.value)}
-                    className="w-full rounded-2xl border border-white/15 bg-[#0F1436] px-4 py-3 text-sm text-white focus:border-[#4868FF] focus:outline-none"
-                  >
-                    {BUDGET_RANGES.map((b) => (
-                      <option key={b} value={b}>
-                        {b}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-
-              {/* Multi-Select Required Services */}
-              <div className="space-y-2.5">
-                <span className="block text-xs font-medium text-[#C5C7D0]">
-                  Required Services * (Select one or more)
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {defaultServiceList.map((title) => {
-                    const checked = selectedServices.includes(title);
-                    return (
-                      <button
-                        key={title}
-                        type="button"
-                        onClick={() => toggleService(title)}
-                        className={`rounded-full px-4 py-2 text-xs font-medium transition-all ${
-                          checked
-                            ? "bg-white text-[#080C26] shadow-md"
-                            : "border border-white/15 bg-white/5 text-white/80 hover:bg-white/10"
-                        }`}
-                      >
-                        {checked ? "✓ " : "+ "}
-                        {title}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <label className="block space-y-2 text-xs font-medium text-[#C5C7D0]">
-                <span>Project Description *</span>
-                <textarea
-                  required
-                  rows={4}
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Share your objectives, features, timeline, or languages (e.g., Telugu, Hindi, English for AI videos)..."
-                  className="w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#4868FF] focus:outline-none"
-                />
-              </label>
-
-              {errorMsg ? (
-                <p className="rounded-xl border border-red-400/30 bg-red-500/15 px-4 py-2.5 text-xs text-red-200">
-                  {errorMsg}
+        {/* Form + Google Maps Grid */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div
+            id="enquiry-form"
+            className="lg:col-span-8 rounded-[2.25rem] border border-white/12 bg-[#111111] p-6 sm:p-10"
+          >
+            {submitted ? (
+              <div className="py-12 text-center space-y-4">
+                <CheckCircle2 className="mx-auto h-12 w-12 text-[#FF5100]" />
+                <h3 className="font-display text-3xl font-medium text-white">
+                  Quote Request Received
+                </h3>
+                <p className="mx-auto max-w-lg text-sm text-[#A1A1A1]">
+                  Thank you, {fullName}. Your project enquiry has been stored
+                  securely for our {settings.city} team. You can also continue
+                  directly on WhatsApp.
                 </p>
-              ) : null}
-
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="inline-flex items-center gap-2.5 rounded-full bg-white px-8 py-4 text-sm font-semibold text-[#080C26] transition-colors hover:bg-[#FFE2B5] disabled:opacity-50"
-                >
-                  <Send className="h-4 w-4" />
-                  <span>
-                    {submitting ? "Sending Enquiry..." : "Submit Project Enquiry"}
-                  </span>
-                </button>
-
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-medium text-[#FFE2B5] hover:underline"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>Or send brief directly on WhatsApp</span>
-                </a>
+                <div className="flex flex-wrap justify-center gap-3 pt-2">
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#FF5100] px-6 py-3 text-xs font-semibold text-white hover:bg-[#FF7020]"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    <span>Continue on WhatsApp</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setDescription("");
+                    }}
+                    className="rounded-full border border-white/20 px-6 py-3 text-xs font-medium text-white hover:bg-white/10"
+                  >
+                    Submit Another Request
+                  </button>
+                </div>
               </div>
-            </form>
-          )}
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between border-b border-white/10 pb-5">
+                  <div>
+                    <h3 className="font-display text-2xl sm:text-3xl font-medium text-white">
+                      Request a Quote
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#A1A1A1]">
+                      Fill out the details below and our specialists will
+                      respond promptly.
+                    </p>
+                  </div>
+                  <span className="text-[11px] uppercase tracking-[0.2em] text-[#FF7020]">
+                    {settings.agencyName} · {settings.city}
+                  </span>
+                </div>
+
+                {/* Honeypot */}
+                <input
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={websiteHoneypot}
+                  onChange={(e) => setWebsiteHoneypot(e.target.value)}
+                  className="hidden"
+                  aria-hidden="true"
+                />
+
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <label className="space-y-2 text-xs font-medium text-[#A1A1A1]">
+                    <span>Full Name *</span>
+                    <input
+                      required
+                      type="text"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      placeholder="Your full name"
+                      className="w-full rounded-2xl border border-white/12 bg-[#080808] px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#FF5100] focus:outline-none"
+                    />
+                  </label>
+
+                  <label className="space-y-2 text-xs font-medium text-[#A1A1A1]">
+                    <span>Phone Number *</span>
+                    <input
+                      required
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+91 90000 00000"
+                      className="w-full rounded-2xl border border-white/12 bg-[#080808] px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#FF5100] focus:outline-none"
+                    />
+                  </label>
+
+                  <label className="space-y-2 text-xs font-medium text-[#A1A1A1]">
+                    <span>Email Address *</span>
+                    <input
+                      required
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@company.com"
+                      className="w-full rounded-2xl border border-white/12 bg-[#080808] px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#FF5100] focus:outline-none"
+                    />
+                  </label>
+
+                  <label className="space-y-2 text-xs font-medium text-[#A1A1A1]">
+                    <span>Company Name</span>
+                    <input
+                      type="text"
+                      value={company}
+                      onChange={(e) => setCompany(e.target.value)}
+                      placeholder="Organization or brand name"
+                      className="w-full rounded-2xl border border-white/12 bg-[#080808] px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#FF5100] focus:outline-none"
+                    />
+                  </label>
+
+                  <label className="space-y-2 text-xs font-medium text-[#A1A1A1]">
+                    <span>Business Category</span>
+                    <select
+                      value={businessCategory}
+                      onChange={(e) => setBusinessCategory(e.target.value)}
+                      className="w-full rounded-2xl border border-white/12 bg-[#080808] px-4 py-3 text-sm text-white focus:border-[#FF5100] focus:outline-none"
+                    >
+                      {BUSINESS_CATEGORIES.map((cat) => (
+                        <option key={cat} value={cat}>
+                          {cat}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label className="space-y-2 text-xs font-medium text-[#A1A1A1]">
+                    <span>Estimated Budget *</span>
+                    <select
+                      value={budget}
+                      onChange={(e) => setBudget(e.target.value)}
+                      className="w-full rounded-2xl border border-white/12 bg-[#080808] px-4 py-3 text-sm text-white focus:border-[#FF5100] focus:outline-none"
+                    >
+                      {BUDGET_RANGES.map((b) => (
+                        <option key={b} value={b}>
+                          {b}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+
+                <div className="space-y-2.5">
+                  <span className="block text-xs font-medium text-[#A1A1A1]">
+                    Required Service * (Select one or more)
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {defaultServiceList.map((title) => {
+                      const checked = selectedServices.includes(title);
+                      return (
+                        <button
+                          key={title}
+                          type="button"
+                          onClick={() => toggleService(title)}
+                          className={`rounded-full px-4 py-2 text-xs font-medium transition-all ${
+                            checked
+                              ? "bg-[#FF5100] text-white shadow-md"
+                              : "border border-white/15 bg-white/5 text-white/80 hover:border-[#FF5100]/60"
+                          }`}
+                        >
+                          {checked ? "✓ " : "+ "}
+                          {title}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <label className="block space-y-2 text-xs font-medium text-[#A1A1A1]">
+                  <span>Project Description *</span>
+                  <textarea
+                    required
+                    rows={4}
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder="Tell us about your project requirements, timeline, target platforms, or goals..."
+                    className="w-full rounded-2xl border border-white/12 bg-[#080808] px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-[#FF5100] focus:outline-none"
+                  />
+                </label>
+
+                {errorMsg ? (
+                  <p className="rounded-xl border border-red-400/30 bg-red-500/15 px-4 py-2.5 text-xs text-red-200">
+                    {errorMsg}
+                  </p>
+                ) : null}
+
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="inline-flex items-center gap-2.5 rounded-full bg-[#FF5100] px-8 py-4 text-sm font-semibold text-white shadow-[0_14px_34px_-10px_rgba(255,81,0,0.65)] transition-colors hover:bg-[#FF7020] disabled:opacity-50"
+                  >
+                    <Send className="h-4 w-4" />
+                    <span>
+                      {submitting ? "Sending Request..." : "Request a Quote"}
+                    </span>
+                  </button>
+
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs font-medium text-[#FF7020] hover:underline"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    <span>Message directly on WhatsApp</span>
+                  </a>
+                </div>
+              </form>
+            )}
+          </div>
+
+          {/* Google Maps & Direct Office Card */}
+          <div className="lg:col-span-4 flex flex-col justify-between gap-6 rounded-[2.25rem] border border-white/12 bg-[#111111] p-6">
+            <div className="space-y-2">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FF7020]">
+                Visit Our Studio
+              </span>
+              <h3 className="font-display text-2xl font-medium text-white">
+                {settings.city}, {settings.state}
+              </h3>
+              <p className="text-xs leading-relaxed text-[#A1A1A1]">
+                {settings.officeAddress}, {settings.city}, {settings.state},{" "}
+                {settings.country}.
+              </p>
+            </div>
+
+            <div className="relative h-64 sm:h-72 lg:flex-1 overflow-hidden rounded-2xl border border-white/10 bg-[#080808]">
+              <iframe
+                title="WEBTEAMSERVICES Ongole Location Map"
+                src={`https://maps.google.com/maps?q=${mapsQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
+                loading="lazy"
+                className="h-full w-full border-0 grayscale contrast-125 invert-[0.9] hue-rotate-180"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-xs font-semibold text-white transition hover:border-[#FF5100] hover:bg-[#FF5100]"
+            >
+              <MapPin className="h-4 w-4" />
+              <span>Open in Google Maps</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

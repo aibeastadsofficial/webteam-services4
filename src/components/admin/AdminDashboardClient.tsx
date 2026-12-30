@@ -5,8 +5,10 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   BarChart3,
+  BookOpen,
   Briefcase,
   Check,
+  Download,
   ExternalLink,
   FileText,
   Film,
@@ -24,6 +26,7 @@ import {
 import type {
   AIVideoItem,
   AgencySnapshot,
+  BlogPostItem,
   CompanyStat,
   EnquiryItem,
   EnquiryStatus,
@@ -41,6 +44,7 @@ type AdminTab =
   | "enquiries"
   | "services"
   | "projects"
+  | "blog"
   | "ai-videos"
   | "testimonials"
   | "stats"
@@ -56,6 +60,7 @@ const TABS: {
   { id: "enquiries", label: "Enquiries", icon: Inbox },
   { id: "services", label: "Services", icon: Layers },
   { id: "projects", label: "Portfolio", icon: Briefcase },
+  { id: "blog", label: "Blog Posts", icon: BookOpen },
   { id: "ai-videos", label: "AI Videos", icon: Film },
   { id: "testimonials", label: "Testimonials", icon: MessageSquareQuote },
   { id: "stats", label: "Statistics", icon: BarChart3 },
@@ -75,13 +80,18 @@ const ENQUIRY_STATUSES: { value: EnquiryStatus; label: string }[] = [
 const PROJECT_CATEGORIES: ProjectCategory[] = [
   "Web Development",
   "App Development",
-  "AI Videos",
-  "SEO",
+  "E-Commerce",
+  "Software",
   "Digital Marketing",
-  "E-commerce",
+  "SEO",
+  "AI Videos",
 ];
 
 const SERVICE_THEMES: ServiceTheme[] = [
+  "white",
+  "grey",
+  "orange",
+  "black",
   "pearl",
   "lavender",
   "peach",
@@ -113,6 +123,9 @@ export function AdminDashboardClient({
   const [projects, setProjects] = useState<ProjectItem[]>(
     initialSnapshot.projects
   );
+  const [blogPosts, setBlogPosts] = useState<BlogPostItem[]>(
+    initialSnapshot.blogPosts || []
+  );
   const [aiVideos, setAIVideos] = useState<AIVideoItem[]>(
     initialSnapshot.aiVideos || []
   );
@@ -131,6 +144,7 @@ export function AdminDashboardClient({
   const [editingProject, setEditingProject] = useState<ProjectItem | null>(
     null
   );
+  const [editingPost, setEditingPost] = useState<BlogPostItem | null>(null);
   const [editingVideo, setEditingVideo] = useState<AIVideoItem | null>(null);
   const [editingTestimonial, setEditingTestimonial] =
     useState<TestimonialItem | null>(null);
@@ -178,6 +192,84 @@ export function AdminDashboardClient({
     if (res.ok) {
       setEnquiries((prev) => prev.filter((e) => e.id !== id));
       notify("Enquiry deleted");
+    }
+  };
+
+  const exportLeadsCsv = () => {
+    const headers = [
+      "ID",
+      "Full Name",
+      "Email",
+      "Phone",
+      "Company",
+      "Business Category",
+      "Services",
+      "Budget",
+      "Status",
+      "Notes",
+      "Created At",
+    ];
+    const escape = (val: string) => `"${(val || "").replace(/"/g, '""')}"`;
+    const rows = enquiries.map((e) =>
+      [
+        e.id,
+        e.fullName,
+        e.email,
+        e.phone,
+        e.company,
+        e.businessCategory,
+        e.service,
+        e.budget,
+        e.status,
+        e.notes,
+        e.createdAt,
+      ]
+        .map(escape)
+        .join(",")
+    );
+    const csv = [headers.join(","), ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `webteamservices-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+    notify("Leads exported to CSV");
+  };
+
+  // --- BLOG POSTS ---
+  const savePost = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingPost) return;
+    const res = await fetch("/api/admin/posts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(editingPost),
+    });
+    if (res.ok) {
+      const { post } = await res.json();
+      setBlogPosts((prev) => {
+        const exists = prev.some((p) => p.id === post.id);
+        return exists
+          ? prev.map((p) => (p.id === post.id ? post : p))
+          : [post, ...prev];
+      });
+      setEditingPost(null);
+      notify("Blog post saved");
+    } else {
+      notify("Error saving blog post — check fields");
+    }
+  };
+
+  const removePost = async (id: string) => {
+    const res = await fetch(
+      `/api/admin/posts?id=${encodeURIComponent(id)}`,
+      { method: "DELETE" }
+    );
+    if (res.ok) {
+      setBlogPosts((prev) => prev.filter((p) => p.id !== id));
+      notify("Blog post deleted");
     }
   };
 
@@ -441,18 +533,18 @@ export function AdminDashboardClient({
       : enquiries.filter((e) => e.status === statusFilter);
 
   return (
-    <div className="min-h-screen bg-[#F8F7FA] text-[#17171C]">
+    <div className="min-h-screen bg-[#F5F5F5] text-[#080808]">
       {/* Top Admin Header */}
-      <header className="sticky top-0 z-40 border-b border-[#17171C]/10 bg-[#080C26] text-white">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#080808] text-white">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <div className="flex items-center gap-3">
             <span className="font-display text-xl font-semibold tracking-tight text-white">
               {settings.agencyName}
             </span>
-            <span className="rounded-full bg-[#4868FF]/25 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-[#FFE2B5]">
+            <span className="rounded-full bg-[#FF5100]/25 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-[#FF7020]">
               Admin CMS
             </span>
-            <span className="hidden md:inline text-xs text-[#C5C7D0]">
+            <span className="hidden md:inline text-xs text-[#A1A1A1]">
               {adminEmail}
             </span>
           </div>
@@ -461,7 +553,7 @@ export function AdminDashboardClient({
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-xs font-medium text-white hover:bg-white hover:text-[#080C26]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-xs font-medium text-white hover:bg-white hover:text-[#080808]"
             >
               <span>View Site</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -469,7 +561,7 @@ export function AdminDashboardClient({
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-xs font-medium text-white hover:bg-[#5145CD]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#FF5100] px-4 py-2 text-xs font-semibold text-white hover:bg-[#FF7020]"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Logout</span>
@@ -539,14 +631,22 @@ export function AdminDashboardClient({
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={exportLeadsCsv}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#FF5100] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#FF7020]"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    <span>Export CSV</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => setStatusFilter("all")}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
                       statusFilter === "all"
-                        ? "bg-[#080C26] text-white"
-                        : "bg-[#F8F7FA] text-[#17171C]/75"
+                        ? "bg-[#080808] text-white"
+                        : "bg-[#F5F5F5] text-[#080808]/75"
                     }`}
                   >
                     All
@@ -1113,6 +1213,210 @@ export function AdminDashboardClient({
                         <button
                           type="button"
                           onClick={() => removeProject(p.id)}
+                          className="rounded-full border border-red-200 px-3.5 py-1 text-xs font-semibold text-red-600"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {/* 3B. BLOG POSTS */}
+          {tab === "blog" ? (
+            <div className="space-y-6">
+              <div className="flex items-center justify-between rounded-3xl bg-white p-6 border border-[#080808]/10">
+                <h1 className="font-display text-2xl font-medium">
+                  Blog Posts ({blogPosts.length})
+                </h1>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setEditingPost({
+                      id: "",
+                      slug: "new-article",
+                      title: "New Engineering Article",
+                      category: "Web Development",
+                      excerpt:
+                        "Concise summary of the article for blog listings and SEO.",
+                      content:
+                        "Write the full article body here.\n\nUse blank lines to separate paragraphs.",
+                      coverImage: "/images/project-corporate-web.svg",
+                      author: "WEBTEAMSERVICES Editorial",
+                      readTime: "4 min read",
+                      publishedAt: new Date().toISOString(),
+                      isPublished: true,
+                      tags: ["Next.js", "Engineering"],
+                    })
+                  }
+                  className="inline-flex items-center gap-2 rounded-full bg-[#FF5100] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#FF7020]"
+                >
+                  <Plus className="h-4 w-4" />
+                  <span>Publish Post</span>
+                </button>
+              </div>
+
+              {editingPost ? (
+                <form
+                  onSubmit={savePost}
+                  className="rounded-3xl bg-white p-6 border border-[#FF5100] space-y-4"
+                >
+                  <h2 className="font-display text-xl font-medium">
+                    {editingPost.id ? "Edit Blog Post" : "Create Blog Post"}
+                  </h2>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <input
+                      required
+                      value={editingPost.title}
+                      onChange={(e) =>
+                        setEditingPost({
+                          ...editingPost,
+                          title: e.target.value,
+                        })
+                      }
+                      placeholder="Article Title"
+                      className="rounded-xl border border-[#080808]/15 px-3.5 py-2.5 text-sm"
+                    />
+                    <input
+                      required
+                      value={editingPost.slug}
+                      onChange={(e) =>
+                        setEditingPost({
+                          ...editingPost,
+                          slug: e.target.value,
+                        })
+                      }
+                      placeholder="URL Slug"
+                      className="rounded-xl border border-[#080808]/15 px-3.5 py-2.5 text-sm"
+                    />
+                    <input
+                      required
+                      value={editingPost.category}
+                      onChange={(e) =>
+                        setEditingPost({
+                          ...editingPost,
+                          category: e.target.value,
+                        })
+                      }
+                      placeholder="Category"
+                      className="rounded-xl border border-[#080808]/15 px-3.5 py-2.5 text-sm"
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <input
+                      required
+                      value={editingPost.coverImage}
+                      onChange={(e) =>
+                        setEditingPost({
+                          ...editingPost,
+                          coverImage: e.target.value,
+                        })
+                      }
+                      placeholder="Cover Image URL"
+                      className="rounded-xl border border-[#080808]/15 px-3.5 py-2.5 text-sm"
+                    />
+                    <input
+                      value={editingPost.readTime}
+                      onChange={(e) =>
+                        setEditingPost({
+                          ...editingPost,
+                          readTime: e.target.value,
+                        })
+                      }
+                      placeholder="Read Time (e.g. 4 min read)"
+                      className="rounded-xl border border-[#080808]/15 px-3.5 py-2.5 text-sm"
+                    />
+                    <label className="flex items-center gap-2 text-xs font-medium px-2">
+                      <input
+                        type="checkbox"
+                        checked={editingPost.isPublished}
+                        onChange={(e) =>
+                          setEditingPost({
+                            ...editingPost,
+                            isPublished: e.target.checked,
+                          })
+                        }
+                      />
+                      <span>Published on Website</span>
+                    </label>
+                  </div>
+                  <textarea
+                    rows={2}
+                    required
+                    value={editingPost.excerpt}
+                    onChange={(e) =>
+                      setEditingPost({
+                        ...editingPost,
+                        excerpt: e.target.value,
+                      })
+                    }
+                    placeholder="Article Excerpt"
+                    className="w-full rounded-xl border border-[#080808]/15 px-3.5 py-2.5 text-sm"
+                  />
+                  <textarea
+                    rows={6}
+                    required
+                    value={editingPost.content}
+                    onChange={(e) =>
+                      setEditingPost({
+                        ...editingPost,
+                        content: e.target.value,
+                      })
+                    }
+                    placeholder="Full Article Content"
+                    className="w-full rounded-xl border border-[#080808]/15 px-3.5 py-2.5 text-sm"
+                  />
+                  <div className="flex gap-3">
+                    <button
+                      type="submit"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#FF5100] px-6 py-2.5 text-xs font-semibold text-white"
+                    >
+                      <Save className="h-4 w-4" />
+                      <span>Save Article</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setEditingPost(null)}
+                      className="rounded-full border border-[#080808]/15 px-5 py-2.5 text-xs font-semibold"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </form>
+              ) : null}
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {blogPosts.map((post) => (
+                  <div
+                    key={post.id}
+                    className="rounded-3xl bg-white p-5 border border-[#080808]/10 flex gap-4 items-center"
+                  >
+                    <img
+                      src={post.coverImage}
+                      alt={post.title}
+                      className="h-20 w-24 rounded-2xl object-cover shrink-0 bg-[#080808]"
+                    />
+                    <div className="flex-1 min-w-0">
+                      <span className="text-[10px] font-semibold uppercase tracking-widest text-[#FF5100]">
+                        {post.category} · {post.isPublished ? "Published" : "Draft"}
+                      </span>
+                      <h3 className="font-display text-lg font-medium truncate">
+                        {post.title}
+                      </h3>
+                      <div className="mt-2 flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setEditingPost(post)}
+                          className="rounded-full border border-[#080808]/15 px-3.5 py-1 text-xs font-semibold"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => removePost(post.id)}
                           className="rounded-full border border-red-200 px-3.5 py-1 text-xs font-semibold text-red-600"
                         >
                           Delete

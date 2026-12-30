@@ -15,18 +15,26 @@ const ServiceShowcaseStage = dynamic(
   { ssr: false }
 );
 
-const VALUES = [
+const ABOUT_PILLARS = [
   {
-    title: "Mission",
-    body: "Combine clean software engineering, spatial 3D aesthetics, and practical AI automation so growing businesses compete at global standards.",
+    title: "Our Mission",
+    body: "Deliver high-craft websites, custom software, mobile applications, and digital marketing systems that generate measurable business momentum.",
   },
   {
-    title: "Vision",
-    body: "Establish WEBTEAMSERVICES in Ongole, Andhra Pradesh as a trusted technology partner delivering websites, apps, software, and AI media.",
+    title: "Our Vision",
+    body: "Be the trusted global digital transformation partner engineering tomorrow's web, mobile, and commerce platforms from Ongole, Andhra Pradesh.",
   },
   {
-    title: "Creative & Technical Craft",
-    body: "Every build prioritizes human readability, mobile-first ergonomics, maintainable architecture, and attentive post-launch customer support.",
+    title: "Our Values",
+    body: "Transparent communication, clean maintainable architecture, performance discipline, and honest representation of every deliverable.",
+  },
+  {
+    title: "Our Development Approach",
+    body: "Strategy-first discovery, interactive prototyping, agile engineering sprints, rigorous QA, and scalable cloud deployment.",
+  },
+  {
+    title: "Customer-Focused Solutions",
+    body: "Every interface and backend module is tailored around your exact customers, operational workflows, and long-term growth goals.",
   },
 ];
 
@@ -59,79 +67,89 @@ export function AboutSection({
     <section
       ref={sectionRef}
       data-nav-theme="light"
-      className="relative overflow-hidden bg-lavender-silk py-24 sm:py-32 text-[#17171C]"
+      className="relative overflow-hidden bg-white-editorial py-24 sm:py-32 text-[#080808]"
     >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 space-y-16">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6 space-y-7">
-            <span className="inline-block rounded-full glass-light px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5145CD]">
+          {/* Left Column: Company Info & 5 Pillars */}
+          <div className="lg:col-span-6 space-y-6">
+            <span className="inline-block rounded-full border border-[#080808]/10 bg-white px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FF5100] shadow-sm">
               About WEBTEAMSERVICES
             </span>
 
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light tracking-[-0.035em] leading-[1.03]">
-              Technology{" "}
-              <span className="font-medium text-gradient-aurora">
-                With Purpose.
-              </span>
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.035em] leading-[1.03]">
+              Your Digital Transformation{" "}
+              <span className="text-gradient-dark-orange">Partner.</span>
             </h2>
 
-            <p className="text-base sm:text-lg leading-relaxed text-[#17171C]/75">
+            <p className="text-base sm:text-lg leading-relaxed text-[#555555]">
               Headquartered at Housing Board Colony, 4th Line, Ongole, Andhra
-              Pradesh, WEBTEAMSERVICES unites technology, visual craft, and
-              artificial intelligence to elevate how businesses connect with
-              their customers online.
+              Pradesh, WEBTEAMSERVICES helps ambitious organizations modernize
+              through custom software, high-converting websites, mobile
+              applications, e-commerce platforms, and digital marketing.
             </p>
 
-            <div className="grid grid-cols-1 gap-4">
-              {VALUES.map((v) => (
-                <div key={v.title} className="rounded-2xl glass-light p-5">
-                  <h3 className="text-sm font-semibold text-[#5145CD]">
-                    {v.title}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+              {ABOUT_PILLARS.map((item, idx) => (
+                <div
+                  key={item.title}
+                  className={`rounded-2xl border border-[#080808]/8 bg-white p-4 shadow-sm transition-all hover:border-[#FF5100]/45 ${
+                    idx === ABOUT_PILLARS.length - 1 ? "sm:col-span-2" : ""
+                  }`}
+                >
+                  <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-[#FF5100]">
+                    {item.title}
                   </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#17171C]/75">
-                    {v.body}
+                  <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#444444]">
+                    {item.body}
                   </p>
                 </div>
               ))}
             </div>
 
             {compact ? (
-              <MagneticButton
-                href="/about"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#17171C] px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#5145CD]"
-              >
-                <span>Discover Our Story</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </MagneticButton>
+              <div className="pt-2">
+                <MagneticButton
+                  href="/about"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#080808] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#FF5100]"
+                >
+                  <span>Explore About Us</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </MagneticButton>
+              </div>
             ) : null}
           </div>
 
+          {/* Right Column: Animated 3D Technology Sculpture */}
           <div className="lg:col-span-6">
-            <div className="rounded-[2.25rem] glass-light p-3 sm:p-6">
+            <div className="rounded-[2.25rem] border border-[#080808]/10 bg-[#080808] p-3 sm:p-6 shadow-[0_36px_90px_-28px_rgba(8,8,8,0.35)]">
               <ServiceShowcaseStage
                 variant="about"
                 scrollProgress={scrollProgress}
-                theme="light"
+                theme="dark"
               />
             </div>
           </div>
         </div>
 
-        {/* Core Studio Disciplines */}
+        {/* Engineering Pillars */}
         {team.length > 0 ? (
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {team.map((pillar) => (
-              <div key={pillar.id} className="rounded-3xl glass-light p-6 space-y-3">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5145CD]">
+              <div
+                key={pillar.id}
+                className="rounded-3xl border border-[#080808]/10 bg-white p-6 space-y-3 shadow-sm transition-all hover:-translate-y-1 hover:border-[#FF5100]/45"
+              >
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FF5100]">
                   {pillar.role}
                 </span>
-                <h3 className="font-display text-2xl font-medium text-[#17171C]">
+                <h3 className="font-display text-2xl font-medium text-[#080808]">
                   {pillar.name}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#17171C]/75">
+                <p className="text-sm leading-relaxed text-[#555555]">
                   {pillar.bio}
                 </p>
-                <div className="pt-2 text-xs font-medium text-[#17171C]/60">
+                <div className="pt-2 text-xs font-medium text-[#888888]">
                   {pillar.specialty}
                 </div>
               </div>

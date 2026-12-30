@@ -1,25 +1,19 @@
 import type { Metadata } from "next";
-import { Inter, Manrope, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Manrope, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { getSiteSettings } from "@/lib/db";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { CinematicLoader } from "@/components/ui/CinematicLoader";
+import { CustomCursor } from "@/components/ui/CustomCursor";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PageTransition } from "@/components/ui/PageTransition";
 import { WhatsAppFloatingButton } from "@/components/ui/WhatsAppFloatingButton";
 
-const jakarta = Plus_Jakarta_Sans({
+const spaceGrotesk = Space_Grotesk({
   weight: ["300", "400", "500", "600", "700"],
   subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const inter = Inter({
-  weight: ["300", "400", "500", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
@@ -27,6 +21,13 @@ const manrope = Manrope({
   weight: ["300", "400", "500", "600", "700"],
   subsets: ["latin"],
   variable: "--font-manrope",
+  display: "swap",
+});
+
+const inter = Inter({
+  weight: ["300", "400", "500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -42,14 +43,14 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: settings.seoDescription,
     keywords: [
-      "Website development company in Ongole",
-      "Software development company in Ongole",
-      "SEO services in Ongole",
-      "Mobile app development company",
-      "AI video creation services",
-      "Digital marketing company in Andhra Pradesh",
-      "IT and software development services",
       "WEBTEAMSERVICES",
+      "Web Development Company in Ongole",
+      "Software Development Company in Ongole",
+      "Mobile App Development Company",
+      "E-Commerce Development",
+      "SEO Services in Ongole",
+      "Digital Marketing Agency Andhra Pradesh",
+      "3D Website Development India",
     ],
     alternates: {
       canonical: baseUrl,
@@ -80,11 +81,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${inter.variable} ${manrope.variable}`}
+      className={`${spaceGrotesk.variable} ${manrope.variable} ${inter.variable}`}
     >
-      <body className="min-h-screen bg-[#F8F7FA] text-[#17171C] antialiased selection:bg-[#5145CD] selection:text-white">
+      <body className="min-h-screen bg-[#080808] text-white antialiased selection:bg-[#FF5100] selection:text-white">
         <SmoothScrollProvider>
           <CinematicLoader agencyName={settings.agencyName} />
+          <CustomCursor />
           <Navbar settings={settings} />
           <PageTransition>
             <main className="min-h-screen">{children}</main>

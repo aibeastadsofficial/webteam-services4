@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
-type IntroPhase = "round-open" | "round-close" | "title";
+type IntroPhase = "pulse" | "collapse" | "title";
 
 export function CinematicLoader({ agencyName }: { agencyName: string }) {
   const [visible, setVisible] = useState(false);
-  const [phase, setPhase] = useState<IntroPhase>("round-open");
+  const [phase, setPhase] = useState<IntroPhase>("pulse");
 
   useEffect(() => {
     const reduced = window.matchMedia(
@@ -15,15 +15,15 @@ export function CinematicLoader({ agencyName }: { agencyName: string }) {
     ).matches;
     if (reduced) return;
 
-    const seen = sessionStorage.getItem("wts_intro_v3_seen");
+    const seen = sessionStorage.getItem("wts_orange_intro_seen");
     if (seen) return;
 
     setVisible(true);
-    sessionStorage.setItem("wts_intro_v3_seen", "1");
+    sessionStorage.setItem("wts_orange_intro_seen", "1");
 
-    const t1 = setTimeout(() => setPhase("round-close"), 650);
-    const t2 = setTimeout(() => setPhase("title"), 1200);
-    const t3 = setTimeout(() => setVisible(false), 2650);
+    const t1 = setTimeout(() => setPhase("collapse"), 550);
+    const t2 = setTimeout(() => setPhase("title"), 980);
+    const t3 = setTimeout(() => setVisible(false), 2350);
 
     return () => {
       clearTimeout(t1);
@@ -33,14 +33,9 @@ export function CinematicLoader({ agencyName }: { agencyName: string }) {
   }, []);
 
   const skipIntro = () => {
-    sessionStorage.setItem("wts_intro_v3_seen", "1");
+    sessionStorage.setItem("wts_orange_intro_seen", "1");
     setVisible(false);
   };
-
-  const displayWords =
-    agencyName.toUpperCase() === "WEBTEAMSERVICES"
-      ? ["Web", "Team", "Services"]
-      : agencyName.split(" ");
 
   return (
     <AnimatePresence>
@@ -48,93 +43,79 @@ export function CinematicLoader({ agencyName }: { agencyName: string }) {
         <motion.div
           key="wts-cinematic-loader"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.05 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[10000] flex items-center justify-center overflow-hidden bg-[#080C26] text-white px-4"
+          exit={{ opacity: 0, scale: 1.03 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[10000] flex items-center justify-center overflow-hidden bg-[#080808] text-white px-4"
         >
-          {/* Ambient Peach, Lavender & Electric Blue Glow */}
+          {/* Ambient Orange Radial Glow */}
           <motion.div
             aria-hidden="true"
-            initial={{ opacity: 0.2, scale: 0.45 }}
+            initial={{ opacity: 0.25, scale: 0.55 }}
             animate={{
-              opacity: phase === "title" ? 0.75 : phase === "round-close" ? 0.3 : 0.9,
-              scale: phase === "title" ? 1.7 : phase === "round-close" ? 0.3 : 1.15,
+              opacity: phase === "title" ? 0.65 : phase === "collapse" ? 0.25 : 0.85,
+              scale: phase === "title" ? 1.55 : phase === "collapse" ? 0.35 : 1.1,
             }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-none absolute h-[74vmin] w-[74vmin] rounded-full blur-3xl"
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute h-[72vmin] w-[72vmin] rounded-full blur-3xl"
             style={{
               background:
-                "radial-gradient(circle at 35% 35%, rgba(245,214,196,0.68), rgba(229,224,242,0.48) 45%, rgba(72,104,255,0.48) 75%, transparent 100%)",
+                "radial-gradient(circle, rgba(255,81,0,0.62) 0%, rgba(255,112,32,0.32) 45%, rgba(140,36,0,0.22) 70%, transparent 100%)",
             }}
           />
 
-          {/* Step 1: Central Glowing Circular Ring (opens, then closes completely before title) */}
           <AnimatePresence>
             {phase !== "title" ? (
               <motion.div
-                key="intro-round-ring"
+                key="intro-orange-cube"
                 aria-hidden="true"
-                initial={{ scale: 0.2, opacity: 0 }}
+                initial={{ scale: 0.3, rotate: -18, opacity: 0 }}
                 animate={{
-                  scale: phase === "round-close" ? 0 : 1.15,
-                  opacity: phase === "round-close" ? 0 : 1,
+                  scale: phase === "collapse" ? 0 : 1,
+                  rotate: phase === "collapse" ? 45 : 0,
+                  opacity: phase === "collapse" ? 0 : 1,
                 }}
                 exit={{ scale: 0, opacity: 0 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="relative flex h-60 w-60 sm:h-80 sm:w-80 items-center justify-center rounded-full"
-                style={{
-                  boxShadow:
-                    "0 0 65px 10px rgba(255, 226, 181, 0.38), 0 0 130px 26px rgba(72, 104, 255, 0.36), inset 0 0 40px rgba(229, 224, 242, 0.45)",
-                  border: "1.5px solid rgba(255, 226, 181, 0.72)",
-                  background:
-                    "radial-gradient(circle, rgba(255,226,181,0.18) 0%, rgba(81,69,205,0.12) 65%, transparent 100%)",
-                }}
-              />
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className="relative flex h-28 w-28 sm:h-36 sm:w-36 items-center justify-center rounded-3xl bg-orange-card shadow-[0_0_80px_rgba(255,81,0,0.6)]"
+              >
+                <svg
+                  viewBox="0 0 64 64"
+                  className="h-14 w-14 text-white"
+                  fill="none"
+                >
+                  <path
+                    d="M12 20L24 44L32 28L40 44L52 20"
+                    stroke="currentColor"
+                    strokeWidth="4.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </motion.div>
             ) : null}
           </AnimatePresence>
 
-          {/* Step 2: Appears ONLY after the round closes completely */}
           {phase === "title" ? (
             <motion.div
               key="intro-wordmark"
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-none absolute inset-x-0 flex flex-col items-center justify-center px-4 text-center"
+              className="pointer-events-none flex flex-col items-center justify-center text-center"
             >
-              <h1 className="font-display text-[13vw] sm:text-[10.5vw] lg:text-[8.5rem] font-semibold tracking-[-0.045em] leading-[0.94] flex flex-wrap items-center justify-center gap-x-[0.26em] text-gradient-champagne drop-shadow-[0_12px_40px_rgba(72,104,255,0.45)]">
-                {displayWords.map((word, i) => (
-                  <motion.span
-                    key={word}
-                    initial={{ y: 36, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{
-                      duration: 0.45,
-                      delay: i * 0.08,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                  >
-                    {word}
-                  </motion.span>
-                ))}
+              <h1 className="font-display text-4xl sm:text-6xl lg:text-8xl font-semibold tracking-[-0.04em] text-white">
+                {agencyName}
               </h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 0.92, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.25 }}
-                className="mt-5 text-[11px] sm:text-xs font-medium uppercase tracking-[0.3em] text-[#FFE2B5]"
-              >
-                Building Digital Experiences Beyond Expectations
-              </motion.p>
+              <p className="mt-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.32em] text-[#FF7020]">
+                Technology · Creativity · Digital Growth
+              </p>
             </motion.div>
           ) : null}
 
-          {/* Skip Button */}
           <button
             type="button"
             onClick={skipIntro}
-            className="absolute bottom-8 right-8 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-medium tracking-wide text-white/85 backdrop-blur-md transition hover:bg-white/20 hover:text-white"
+            className="absolute bottom-8 right-8 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium tracking-wide text-[#A1A1A1] backdrop-blur-md transition hover:border-[#FF5100] hover:text-white"
           >
             Skip Intro
           </button>

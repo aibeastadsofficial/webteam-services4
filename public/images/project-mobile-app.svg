@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <radialGradient id="mobGlow" cx="0.5" cy="0.5" r="0.55">
+      <stop offset="0%" stop-color="#FF5100" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="#080808"/>
+  <rect width="1200" height="750" fill="url(#mobGlow)"/>
+  <!-- Left Phone -->
+  <rect x="190" y="120" width="240" height="500" rx="38" fill="#141414" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"/>
+  <rect x="210" y="160" width="200" height="420" rx="24" fill="#0C0C0C"/>
+  <rect x="230" y="190" width="160" height="80" rx="16" fill="#FF5100" fill-opacity="0.2"/>
+  <text x="248" y="236" fill="#FF7020" font-family="sans-serif" font-size="16" font-weight="bold">Flutter UI</text>
+  <rect x="230" y="290" width="160" height="65" rx="14" fill="#1C1C1C"/>
+  <rect x="230" y="372" width="160" height="65" rx="14" fill="#1C1C1C"/>
+  <rect x="230" y="454" width="160" height="65" rx="14" fill="#1C1C1C"/>
+  <!-- Center Hero Phone -->
+  <rect x="465" y="72" width="270" height="585" rx="44" fill="#181818" stroke="#FF5100" stroke-width="2.5"/>
+  <rect x="485" y="114" width="230" height="500" rx="28" fill="#090909"/>
+  <rect x="556" y="88" width="88" height="10" rx="5" fill="#2A2A2A"/>
+  <text x="512" y="160" fill="#FF7020" font-family="sans-serif" font-size="12" font-weight="bold">IOS &amp; ANDROID APP</text>
+  <text x="512" y="198" fill="#FFFFFF" font-family="sans-serif" font-size="24" font-weight="bold">Mobile Suite</text>
+  <rect x="512" y="224" width="176" height="140" rx="20" fill="#FF5100"/>
+  <text x="534" y="278" fill="#FFFFFF" font-family="sans-serif" font-size="18" font-weight="bold">Real-Time Sync</text>
+  <text x="534" y="306" fill="#FFFFFF" fill-opacity="0.85" font-family="sans-serif" font-size="13">React Native &amp; Flutter</text>
+  <rect x="512" y="388" width="176" height="56" rx="16" fill="#181818"/>
+  <rect x="512" y="460" width="176" height="56" rx="16" fill="#181818"/>
+  <rect x="512" y="534" width="176" height="46" rx="23" fill="#FFFFFF"/>
+  <text x="562" y="562" fill="#080808" font-family="sans-serif" font-size="13" font-weight="bold">Get Started</text>
+  <!-- Right Phone -->
+  <rect x="770" y="120" width="240" height="500" rx="38" fill="#141414" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"/>
+  <rect x="790" y="160" width="200" height="420" rx="24" fill="#0C0C0C"/>
+  <circle cx="890" cy="270" r="56" stroke="#FF5100" stroke-width="8" fill="none"/>
+  <text x="855" y="275" fill="#FFFFFF" font-family="sans-serif" font-size="16" font-weight="bold">API OK</text>
+  <rect x="810" y="360" width="160" height="52" rx="14" fill="#1C1C1C"/>
+  <rect x="810" y="430" width="160" height="52" rx="14" fill="#1C1C1C"/>
+</svg>

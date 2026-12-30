@@ -1,165 +1,111 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-const TECHNOLOGIES = [
-  { name: "React", category: "Frontend" },
-  { name: "Next.js", category: "Full-Stack" },
-  { name: "TypeScript", category: "Language" },
-  { name: "JavaScript", category: "Language" },
-  { name: "Python", category: "Backend & AI" },
-  { name: "Node.js", category: "Backend" },
-  { name: "Flutter", category: "Mobile" },
-  { name: "React Native", category: "Mobile" },
-  { name: "Three.js", category: "3D WebGL" },
-  { name: "MySQL", category: "Database" },
-  { name: "PostgreSQL", category: "Database" },
-  { name: "Firebase", category: "Cloud & Auth" },
-  { name: "Supabase", category: "Postgres Platform" },
-  { name: "Artificial Intelligence", category: "AI & Automation" },
-  { name: "Cloud Technologies", category: "Infrastructure" },
+interface TechItem {
+  name: string;
+  category: string;
+  brandColor: string;
+  glyph: string;
+}
+
+const TECHNOLOGIES: TechItem[] = [
+  { name: "React.js", category: "Frontend", brandColor: "#61DAFB", glyph: "Re" },
+  { name: "Next.js", category: "Full-Stack", brandColor: "#000000", glyph: "Nx" },
+  { name: "TypeScript", category: "Language", brandColor: "#3178C6", glyph: "TS" },
+  { name: "Node.js", category: "Backend", brandColor: "#339933", glyph: "Nd" },
+  { name: "Python", category: "Backend & AI", brandColor: "#3776AB", glyph: "Py" },
+  { name: "Flutter", category: "Mobile", brandColor: "#02569B", glyph: "Fl" },
+  { name: "React Native", category: "Mobile", brandColor: "#61DAFB", glyph: "RN" },
+  { name: "MySQL", category: "Database", brandColor: "#4479A1", glyph: "My" },
+  { name: "PostgreSQL", category: "Database", brandColor: "#336791", glyph: "Pg" },
+  { name: "MongoDB", category: "Database", brandColor: "#47A248", glyph: "Mg" },
+  { name: "Firebase", category: "Cloud", brandColor: "#FFCA28", glyph: "Fb" },
+  { name: "WordPress", category: "CMS", brandColor: "#21759B", glyph: "WP" },
+  { name: "Shopify", category: "E-Commerce", brandColor: "#7AB55C", glyph: "Sh" },
+  { name: "Google Analytics", category: "Analytics", brandColor: "#E37400", glyph: "GA" },
 ];
 
+function TechLogoBadge({ tech }: { tech: TechItem }) {
+  return (
+    <div
+      className="group relative flex shrink-0 items-center gap-3.5 rounded-2xl border border-[#080808]/10 bg-white px-5 py-3.5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#FF5100]/45 hover:shadow-[0_18px_40px_-18px_rgba(255,81,0,0.3)]"
+    >
+      {/* Monochrome badge that reveals original brand color on hover */}
+      <div
+        className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5F5F5] font-display text-xs font-bold text-[#080808]/70 grayscale transition-all duration-300 group-hover:grayscale-0 group-hover:text-white"
+        style={
+          {
+            "--brand-col": tech.brandColor,
+          } as React.CSSProperties
+        }
+      >
+        <span className="flex h-full w-full items-center justify-center rounded-xl transition-colors duration-300 group-hover:bg-[var(--brand-col)]">
+          {tech.glyph}
+        </span>
+      </div>
+      <div>
+        <div className="font-display text-sm font-semibold text-[#080808] transition-colors group-hover:text-[#FF5100]">
+          {tech.name}
+        </div>
+        <div className="text-[11px] text-[#777777]">{tech.category}</div>
+      </div>
+    </div>
+  );
+}
+
 export function TechnologiesSection({ compact = true }: { compact?: boolean }) {
-  const [activeTech, setActiveTech] = useState(TECHNOLOGIES[1]);
+  const loopItems = [...TECHNOLOGIES, ...TECHNOLOGIES];
 
   return (
     <section
       data-nav-theme="light"
-      className="relative overflow-hidden bg-hero-aurora py-24 sm:py-32 text-[#17171C]"
+      className="relative overflow-hidden bg-[#F5F5F5] py-24 sm:py-28 text-[#080808]"
     >
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5 space-y-6">
-            <span className="inline-block rounded-full glass-light px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5145CD]">
-              Technologies We Use
+      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="max-w-2xl space-y-3">
+          <span className="inline-block rounded-full border border-[#080808]/10 bg-white px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF5100]">
+            Technologies We Use
+          </span>
+          <h2 className="font-display text-4xl sm:text-5xl font-medium tracking-[-0.035em] leading-[1.04]">
+            Modern Stack.{" "}
+            <span className="text-gradient-dark-orange">
+              Built for Performance.
             </span>
+          </h2>
+          <p className="text-sm sm:text-base text-[#555555]">
+            Hover any technology badge to inspect its native stack identity—from
+            frontend frameworks and mobile engines to databases and analytics.
+          </p>
+        </div>
 
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light tracking-[-0.035em] leading-[1.03]">
-              Built With{" "}
-              <span className="font-medium text-gradient-aurora">
-                Proven Modern Stack.
-              </span>
-            </h2>
+        {compact ? (
+          <Link
+            href="/technologies"
+            className="inline-flex items-center gap-2 self-start sm:self-auto rounded-full bg-[#080808] px-6 py-3 text-xs font-semibold text-white transition hover:bg-[#FF5100]"
+          >
+            <span>Explore Full Tech Stack</span>
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        ) : null}
+      </div>
 
-            <p className="text-base sm:text-lg leading-relaxed text-[#17171C]/75">
-              Every website, mobile app, AI pipeline, and enterprise backend is
-              built exclusively using modern, actively supported technologies.
-            </p>
+      {/* Infinite Horizontal Scrolling Logo Marquee */}
+      <div className="relative overflow-hidden py-3">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 sm:w-28 bg-gradient-to-r from-[#F5F5F5] to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 sm:w-28 bg-gradient-to-l from-[#F5F5F5] to-transparent"
+        />
 
-            <div className="rounded-3xl glass-light p-6 space-y-2">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5145CD]">
-                {activeTech.category}
-              </span>
-              <div className="font-display text-3xl font-medium text-[#17171C]">
-                {activeTech.name}
-              </div>
-              <p className="text-xs text-[#17171C]/70">
-                Supported across WEBTEAMSERVICES engineering engagements.
-              </p>
-            </div>
-
-            {compact ? (
-              <Link
-                href="/technologies"
-                className="inline-flex items-center gap-2 rounded-full bg-[#17171C] px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#5145CD]"
-              >
-                <span>Explore Full Tech Stack</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            ) : null}
-          </div>
-
-          {/* Orbital Ecosystem */}
-          <div className="lg:col-span-7">
-            <div className="relative mx-auto flex min-h-[420px] sm:min-h-[500px] max-w-[560px] items-center justify-center">
-              {/* Outer Orbit Rings */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute h-[340px] w-[340px] sm:h-[440px] sm:w-[440px] rounded-full border border-[#5145CD]/20"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute h-[230px] w-[230px] sm:h-[290px] sm:w-[290px] rounded-full border border-[#4868FF]/25"
-              />
-
-              {/* Central Core WEBTEAMSERVICES Logo */}
-              <div
-                className="relative z-10 flex h-32 w-32 sm:h-36 sm:w-36 flex-col items-center justify-center rounded-full text-center shadow-2xl"
-                style={{
-                  background:
-                    "linear-gradient(135deg, #080C26 0%, #171B48 60%, #5145CD 100%)",
-                  boxShadow: "0 0 55px rgba(72, 104, 255, 0.35)",
-                }}
-              >
-                <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#FFE2B5]">
-                  Core
-                </span>
-                <span className="font-display text-xs sm:text-sm font-semibold text-white mt-0.5">
-                  WEBTEAMSERVICES
-                </span>
-              </div>
-
-              {/* Floating Orbital Tech Nodes */}
-              <div className="absolute inset-0 flex flex-wrap items-center justify-center gap-2.5 p-4 sm:hidden">
-                {TECHNOLOGIES.map((tech) => (
-                  <button
-                    key={tech.name}
-                    type="button"
-                    onClick={() => setActiveTech(tech)}
-                    className={`rounded-full px-3.5 py-2 text-xs font-medium transition ${
-                      activeTech.name === tech.name
-                        ? "bg-[#5145CD] text-white"
-                        : "glass-light text-[#17171C]"
-                    }`}
-                  >
-                    {tech.name}
-                  </button>
-                ))}
-              </div>
-
-              <div className="hidden sm:block absolute inset-0">
-                {TECHNOLOGIES.map((tech, idx) => {
-                  const angle = (idx / TECHNOLOGIES.length) * Math.PI * 2;
-                  const radius = idx % 2 === 0 ? 215 : 148;
-                  const x = Math.cos(angle) * radius;
-                  const y = Math.sin(angle) * radius;
-                  const isActive = activeTech.name === tech.name;
-
-                  return (
-                    <motion.button
-                      key={tech.name}
-                      type="button"
-                      onClick={() => setActiveTech(tech)}
-                      animate={{
-                        y: [y - 4, y + 4, y - 4],
-                      }}
-                      transition={{
-                        duration: 4 + (idx % 3),
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      }}
-                      style={{
-                        left: `calc(50% + ${x}px)`,
-                        top: `calc(50% + ${y}px)`,
-                        transform: "translate(-50%, -50%)",
-                      }}
-                      className={`absolute z-20 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
-                        isActive
-                          ? "bg-[#17171C] text-white scale-110 shadow-xl"
-                          : "glass-light text-[#17171C] hover:scale-105 hover:bg-white"
-                      }`}
-                    >
-                      {tech.name}
-                    </motion.button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
+        <div className="animate-tech-marquee gap-4 px-2">
+          {loopItems.map((tech, idx) => (
+            <TechLogoBadge key={`${tech.name}-${idx}`} tech={tech} />
+          ))}
         </div>
       </div>
     </section>

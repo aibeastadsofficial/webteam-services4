@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <radialGradient id="seoGlow" cx="0.65" cy="0.3" r="0.65">
+      <stop offset="0%" stop-color="#FF5100" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="#080808"/>
+  <rect width="1200" height="750" fill="url(#seoGlow)"/>
+  <rect x="110" y="90" width="980" height="570" rx="30" fill="#111111" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2"/>
+  <text x="160" y="160" fill="#FF7020" font-family="sans-serif" font-size="14" font-weight="bold">SEO ANALYTICS PLATFORM (DEMONSTRATION)</text>
+  <text x="160" y="210" fill="#FFFFFF" font-family="sans-serif" font-size="38" font-weight="bold">Search Visibility &amp; Core Web Vitals</text>
+  <!-- Search Bar Mockup -->
+  <rect x="160" y="248" width="520" height="54" rx="27" fill="#1A1A1A" stroke="#FF5100" stroke-opacity="0.5"/>
+  <circle cx="195" cy="275" r="10" stroke="#FF7020" stroke-width="3"/>
+  <text x="220" y="280" fill="#FFFFFF" font-family="sans-serif" font-size="15">software &amp; web development services</text>
+  <!-- Rising Pillars -->
+  <rect x="160" y="490" width="76" height="110" rx="14" fill="#2A2A2A"/>
+  <rect x="256" y="450" width="76" height="150" rx="14" fill="#8C2400"/>
+  <rect x="352" y="410" width="76" height="190" rx="14" fill="#FF5100"/>
+  <rect x="448" y="365" width="76" height="235" rx="14" fill="#FF7020"/>
+  <rect x="544" y="325" width="76" height="275" rx="14" fill="#FFFFFF"/>
+  <!-- Keyword Rank Table -->
+  <rect x="700" y="248" width="340" height="352" rx="22" fill="#171717" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <text x="728" y="292" fill="#FF7020" font-family="sans-serif" font-size="14" font-weight="bold">TECHNICAL AUDIT SIGNALS</text>
+  <rect x="728" y="322" width="284" height="48" rx="12" fill="#222222"/>
+  <text x="748" y="351" fill="#FFFFFF" font-family="sans-serif" font-size="14">JSON-LD Schema · Valid</text>
+  <rect x="728" y="386" width="284" height="48" rx="12" fill="#222222"/>
+  <text x="748" y="415" fill="#FFFFFF" font-family="sans-serif" font-size="14">XML Sitemap &amp; Canonical · OK</text>
+  <rect x="728" y="450" width="284" height="48" rx="12" fill="#222222"/>
+  <text x="748" y="479" fill="#FFFFFF" font-family="sans-serif" font-size="14">Mobile Core Vitals · Optimized</text>
+  <rect x="728" y="514" width="284" height="48" rx="12" fill="#FF5100" fill-opacity="0.22"/>
+  <text x="748" y="543" fill="#FF7020" font-family="sans-serif" font-size="14">Local SEO Signals · Ready</text>
+</svg>

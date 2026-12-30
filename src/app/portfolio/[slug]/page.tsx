@@ -52,36 +52,36 @@ export default async function CaseStudyPage({
     <div className="pt-16">
       <section
         data-nav-theme="dark"
-        className="bg-navy-cinema text-white py-16 sm:py-24"
+        className="bg-hero-cinema text-white py-20 sm:py-24"
       >
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 space-y-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/portfolio"
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#C5C7D0] hover:text-white"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#A1A1A1] hover:text-[#FF7020]"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>All Projects</span>
             </Link>
 
             <div className="flex items-center gap-2">
-              <span className="rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-medium">
+              <span className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-medium">
                 {project.category} · {project.year}
               </span>
               {project.isDemonstration ? (
-                <span className="rounded-full bg-[#FFE2B5] px-3.5 py-1 text-xs font-semibold text-[#080C26]">
+                <span className="rounded-full bg-[#FF5100] px-3.5 py-1 text-xs font-semibold text-white">
                   Demonstration Project
                 </span>
               ) : null}
             </div>
           </div>
 
-          <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-light tracking-[-0.035em] text-white">
+          <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-medium tracking-[-0.035em] text-white">
             {project.title}
           </h1>
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-            <p className="lg:col-span-7 text-base sm:text-lg leading-relaxed text-[#C5C7D0]">
+            <p className="lg:col-span-7 text-base sm:text-lg leading-relaxed text-[#A1A1A1]">
               {project.shortDesc}
             </p>
             <div className="lg:col-span-5 flex flex-wrap gap-2 lg:justify-end">
@@ -98,7 +98,7 @@ export default async function CaseStudyPage({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#080C26] hover:bg-[#FFE2B5]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#FF5100] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#FF7020]"
                 >
                   <span>Live Preview</span>
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -107,7 +107,7 @@ export default async function CaseStudyPage({
             </div>
           </div>
 
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[2rem] border border-white/15 bg-[#171B48]">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[2rem] border border-white/15 bg-[#111111]">
             <img
               src={project.imageUrl}
               alt={project.title}
@@ -117,52 +117,55 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
-      {/* Project Overview / Requirements / Approach / Outcome */}
+      {/* Project Breakdown */}
       <section
         data-nav-theme="light"
-        className="bg-lavender-silk py-16 sm:py-24 text-[#17171C]"
+        className="bg-white-editorial py-16 sm:py-24 text-[#080808]"
       >
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 space-y-10">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            <div className="rounded-3xl glass-light p-8 space-y-3">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5145CD]">
-                01 · Client Requirements
+            <div className="rounded-3xl border border-[#080808]/10 bg-white p-8 space-y-3 shadow-sm">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF5100]">
+                01 · Requirements
               </span>
-              <h2 className="font-display text-2xl font-medium">Overview &amp; Goal</h2>
-              <p className="text-sm leading-relaxed text-[#17171C]/75">
+              <h2 className="font-display text-2xl font-medium">
+                Overview &amp; Goal
+              </h2>
+              <p className="text-sm leading-relaxed text-[#555555]">
                 {project.challenge}
               </p>
             </div>
 
-            <div className="rounded-3xl glass-light p-8 space-y-3">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4868FF]">
-                02 · Design Approach
+            <div className="rounded-3xl border border-[#080808]/10 bg-white p-8 space-y-3 shadow-sm">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF5100]">
+                02 · Approach
               </span>
               <h2 className="font-display text-2xl font-medium">
                 Architecture &amp; UX
               </h2>
-              <p className="text-sm leading-relaxed text-[#17171C]/75">
+              <p className="text-sm leading-relaxed text-[#555555]">
                 {project.solution}
               </p>
             </div>
 
-            <div className="rounded-3xl bg-[#080C26] p-8 space-y-3 text-white">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FFE2B5]">
-                03 · Status &amp; Outcome
+            <div className="rounded-3xl bg-[#080808] p-8 space-y-3 text-white">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF7020]">
+                03 · Summary
               </span>
               <h2 className="font-display text-2xl font-medium">
-                {project.isDemonstration ? "Demonstration Summary" : "Verified Outcome"}
+                {project.isDemonstration
+                  ? "Demonstration Summary"
+                  : "Verified Outcome"}
               </h2>
-              <p className="text-sm leading-relaxed text-[#C5C7D0]">
+              <p className="text-sm leading-relaxed text-[#A1A1A1]">
                 {project.outcome}
               </p>
             </div>
           </div>
 
-          {/* Video Demonstration */}
           {project.hoverVideoUrl ? (
-            <div className="rounded-3xl glass-light p-6 space-y-4">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#5145CD]">
+            <div className="rounded-3xl border border-[#080808]/10 bg-white p-6 space-y-4">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#FF5100]">
                 <Film className="h-4 w-4" />
                 <span>Video Demonstration</span>
               </div>
@@ -175,12 +178,12 @@ export default async function CaseStudyPage({
           ) : null}
 
           {project.beforeImageUrl && project.afterImageUrl ? (
-            <div className="rounded-3xl glass-light p-6 sm:p-8 space-y-6">
+            <div className="rounded-3xl border border-[#080808]/10 bg-white p-6 sm:p-8 space-y-6">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5145CD]">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF5100]">
                   Visual Comparison
                 </span>
-                <h2 className="font-display text-3xl font-light mt-1">
+                <h2 className="font-display text-3xl font-medium mt-1">
                   Before &amp; After Interface
                 </h2>
               </div>
@@ -196,14 +199,14 @@ export default async function CaseStudyPage({
 
           {project.galleryImages.length > 0 ? (
             <div className="space-y-6">
-              <h2 className="font-display text-3xl font-light">
+              <h2 className="font-display text-3xl font-medium">
                 Interface Screenshots
               </h2>
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 {project.galleryImages.map((img, i) => (
                   <div
                     key={`${img}-${i}`}
-                    className="overflow-hidden rounded-3xl glass-light p-3"
+                    className="overflow-hidden rounded-3xl border border-[#080808]/10 bg-white p-3"
                   >
                     <img
                       src={img}
@@ -221,20 +224,20 @@ export default async function CaseStudyPage({
       {nextProject ? (
         <section
           data-nav-theme="light"
-          className="bg-[#F8F7FA] py-14 border-t border-[#17171C]/10"
+          className="bg-[#F5F5F5] py-14 border-t border-[#080808]/10 text-[#080808]"
         >
           <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5145CD]">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF5100]">
                 Next Case Study
               </p>
-              <h3 className="font-display text-3xl sm:text-4xl font-medium text-[#17171C]">
+              <h3 className="font-display text-3xl sm:text-4xl font-medium">
                 {nextProject.title}
               </h3>
             </div>
             <Link
               href={`/portfolio/${nextProject.slug}`}
-              className="inline-flex items-center gap-2 rounded-full bg-[#17171C] px-7 py-3.5 text-sm font-medium text-white hover:bg-[#5145CD]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#080808] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#FF5100]"
             >
               <span>Explore Case Study</span>
               <ArrowRight className="h-4 w-4" />

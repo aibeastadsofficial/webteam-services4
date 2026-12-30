@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <radialGradient id="glow1" cx="0.82" cy="0.85" r="0.65">
+      <stop offset="0%" stop-color="#FF5100" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#8C2400" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141414"/>
+      <stop offset="100%" stop-color="#090909"/>
+    </linearGradient>
+    <linearGradient id="orangeAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF5100"/>
+      <stop offset="100%" stop-color="#FF7020"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="#080808"/>
+  <rect width="1200" height="750" fill="url(#glow1)"/>
+  <g opacity="0.16" stroke="#FFFFFF" stroke-width="1">
+    <line x1="0" y1="150" x2="1200" y2="150"/>
+    <line x1="0" y1="375" x2="1200" y2="375"/>
+    <line x1="0" y1="600" x2="1200" y2="600"/>
+    <line x1="300" y1="0" x2="300" y2="750"/>
+    <line x1="600" y1="0" x2="600" y2="750"/>
+    <line x1="900" y1="0" x2="900" y2="750"/>
+  </g>
+  <!-- Browser Window Mockup -->
+  <rect x="130" y="96" width="940" height="558" rx="28" fill="url(#screenGrad)" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2"/>
+  <rect x="130" y="96" width="940" height="54" rx="28" fill="#161616"/>
+  <circle cx="172" cy="123" r="6" fill="#FF5100"/>
+  <circle cx="194" cy="123" r="6" fill="#FF7020"/>
+  <circle cx="216" cy="123" r="6" fill="#FFFFFF" fill-opacity="0.35"/>
+  <rect x="420" y="109" width="360" height="28" rx="14" fill="#080808" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <text x="485" y="128" fill="#A1A1A1" font-family="sans-serif" font-size="13">webteamservices.dev / enterprise-web</text>
+  <!-- Hero inside Mockup -->
+  <rect x="180" y="185" width="170" height="28" rx="14" fill="#FF5100" fill-opacity="0.18"/>
+  <text x="200" y="204" fill="#FF7020" font-family="sans-serif" font-size="12" font-weight="bold">ENTERPRISE WEB</text>
+  <text x="180" y="268" fill="#FFFFFF" font-family="sans-serif" font-size="44" font-weight="bold">Digital Architecture</text>
+  <text x="180" y="318" fill="#A1A1A1" font-family="sans-serif" font-size="42" font-weight="300">Built for Scale.</text>
+  <rect x="180" y="355" width="180" height="44" rx="22" fill="url(#orangeAccent)"/>
+  <text x="218" y="382" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="bold">Launch Platform</text>
+  <!-- Code & Component Cards -->
+  <rect x="650" y="185" width="370" height="215" rx="20" fill="#111111" stroke="#FF5100" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="680" y="222" fill="#FF7020" font-family="monospace" font-size="14">&lt;EnterprisePortal theme="dark" /&gt;</text>
+  <rect x="680" y="246" width="220" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.18"/>
+  <rect x="680" y="272" width="300" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.1"/>
+  <rect x="680" y="298" width="260" height="12" rx="6" fill="#FF5100" fill-opacity="0.5"/>
+  <rect x="680" y="334" width="140" height="36" rx="12" fill="#FF5100" fill-opacity="0.22"/>
+  <rect x="836" y="334" width="150" height="36" rx="12" fill="#FFFFFF" fill-opacity="0.08"/>
+  <!-- Bottom Grid -->
+  <rect x="180" y="445" width="260" height="165" rx="20" fill="#141414" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <rect x="470" y="445" width="260" height="165" rx="20" fill="#141414" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <rect x="760" y="445" width="260" height="165" rx="20" fill="#141414" stroke="#FF5100" stroke-opacity="0.3"/>
+  <text x="206" y="492" fill="#FF7020" font-family="sans-serif" font-size="13" font-weight="bold">01 / NEXT.JS SSR</text>
+  <text x="206" y="528" fill="#FFFFFF" font-family="sans-serif" font-size="18" font-weight="bold">Edge Performance</text>
+  <text x="496" y="492" fill="#FF7020" font-family="sans-serif" font-size="13" font-weight="bold">02 / THREE.JS 3D</text>
+  <text x="496" y="528" fill="#FFFFFF" font-family="sans-serif" font-size="18" font-weight="bold">Interactive Stage</text>
+  <text x="786" y="492" fill="#FF7020" font-family="sans-serif" font-size="13" font-weight="bold">03 / HEADLESS CMS</text>
+  <text x="786" y="528" fill="#FFFFFF" font-family="sans-serif" font-size="18" font-weight="bold">Modular Content</text>
+</svg>

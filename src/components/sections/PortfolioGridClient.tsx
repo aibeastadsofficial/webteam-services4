@@ -9,10 +9,10 @@ const CATEGORIES = [
   "All",
   "Web Development",
   "App Development",
-  "AI Videos",
-  "SEO",
+  "E-Commerce",
+  "Software",
   "Digital Marketing",
-  "E-commerce",
+  "SEO",
 ];
 
 export function PortfolioGridClient({
@@ -25,7 +25,9 @@ export function PortfolioGridClient({
   const filtered =
     active === "All"
       ? projects
-      : projects.filter((p) => p.category === active);
+      : projects.filter(
+          (p) => p.category.toLowerCase() === active.toLowerCase()
+        );
 
   return (
     <div className="space-y-10">
@@ -35,10 +37,10 @@ export function PortfolioGridClient({
             key={cat}
             type="button"
             onClick={() => setActive(cat)}
-            className={`rounded-full px-4 py-2 text-xs font-medium transition-all ${
+            className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${
               active === cat
-                ? "bg-[#17171C] text-white shadow-md"
-                : "glass-light text-[#17171C]/80 hover:bg-white"
+                ? "bg-[#FF5100] text-white shadow-[0_10px_24px_-8px_rgba(255,81,0,0.6)]"
+                : "border border-[#080808]/12 bg-white text-[#080808]/75 hover:border-[#FF5100] hover:text-[#080808]"
             }`}
           >
             {cat}
@@ -47,7 +49,7 @@ export function PortfolioGridClient({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-3xl glass-light p-10 text-center text-sm text-[#17171C]/70">
+        <div className="rounded-3xl border border-[#080808]/10 bg-white p-10 text-center text-sm text-[#555555]">
           No demonstration projects in this category yet. Check back soon or add
           one in the Admin CMS.
         </div>
@@ -57,20 +59,20 @@ export function PortfolioGridClient({
             <Link
               key={project.id}
               href={`/portfolio/${project.slug}`}
-              className="group rounded-[2rem] glass-light p-5 transition-transform duration-300 hover:-translate-y-1.5"
+              className="group rounded-[2rem] border border-[#080808]/10 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#FF5100]/55 hover:shadow-[0_28px_70px_-24px_rgba(255,81,0,0.22)]"
             >
-              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#171B48]">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#080808]">
                 <img
                   src={project.imageUrl}
                   alt={project.title}
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute top-3 left-3 flex flex-wrap gap-2">
-                  <span className="rounded-full bg-[#080C26]/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+                  <span className="rounded-full bg-[#080808]/85 border border-white/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
                     {project.category}
                   </span>
                   {project.isDemonstration ? (
-                    <span className="rounded-full bg-[#FFE2B5] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#080C26]">
+                    <span className="rounded-full bg-[#FF5100] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
                       Demonstration Project
                     </span>
                   ) : null}
@@ -79,13 +81,13 @@ export function PortfolioGridClient({
 
               <div className="mt-5 space-y-3">
                 <div className="flex items-start justify-between gap-4">
-                  <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#17171C] group-hover:text-[#5145CD] transition-colors">
+                  <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#080808] group-hover:text-[#FF5100] transition-colors">
                     {project.title}
                   </h2>
-                  <ArrowUpRight className="h-5 w-5 shrink-0 text-[#17171C]/40 group-hover:text-[#5145CD]" />
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-[#080808]/40 group-hover:text-[#FF5100]" />
                 </div>
 
-                <p className="text-sm text-[#17171C]/75 leading-relaxed">
+                <p className="text-sm text-[#555555] leading-relaxed">
                   {project.shortDesc}
                 </p>
 
@@ -93,7 +95,7 @@ export function PortfolioGridClient({
                   {project.tags.map((t) => (
                     <span
                       key={t}
-                      className="rounded-full bg-white/75 px-3 py-1 text-[11px] font-medium text-[#17171C]/80"
+                      className="rounded-full bg-[#F5F5F5] px-3 py-1 text-[11px] font-medium text-[#080808]/80"
                     >
                       {t}
                     </span>

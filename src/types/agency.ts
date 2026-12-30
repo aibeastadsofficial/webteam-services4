@@ -1,4 +1,8 @@
 export type ServiceTheme =
+  | "white"
+  | "grey"
+  | "orange"
+  | "black"
   | "pearl"
   | "lavender"
   | "peach"
@@ -9,9 +13,11 @@ export type ServiceTheme =
 export type ProjectCategory =
   | "Web Development"
   | "App Development"
-  | "AI Videos"
-  | "SEO"
+  | "E-Commerce"
+  | "Software"
   | "Digital Marketing"
+  | "SEO"
+  | "AI Videos"
   | "E-commerce";
 
 export interface SocialLinks {
@@ -105,6 +111,21 @@ export interface ProjectItem {
   sortOrder: number;
 }
 
+export interface BlogPostItem {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  excerpt: string;
+  content: string;
+  coverImage: string;
+  author: string;
+  readTime: string;
+  publishedAt: string;
+  isPublished: boolean;
+  tags: string[];
+}
+
 export interface AIVideoItem {
   id: string;
   title: string;
@@ -192,6 +213,7 @@ export interface AgencySnapshot {
   stats: CompanyStat[];
   services: ServiceItem[];
   projects: ProjectItem[];
+  blogPosts: BlogPostItem[];
   aiVideos: AIVideoItem[];
   testimonials: TestimonialItem[];
   team: TeamMember[];

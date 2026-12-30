@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getSiteSettings, listServices } from "@/lib/db";
-import { InteractiveServiceExplorer } from "@/components/sections/InteractiveServiceExplorer";
+import { ServicesCarouselSection } from "@/components/sections/ServicesCarouselSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 
 export const dynamic = "force-dynamic";
@@ -10,9 +10,9 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   return {
-    title: "Services — Website, SEO, Mobile Apps, AI Video & Software",
+    title: "Services — Web, App, E-Commerce, SEO & Digital Marketing",
     description:
-      "Explore WEBTEAMSERVICES capabilities: Website Development, SEO Services, App Development, Android & iOS Mobile Apps, AI Video Creation, Software Development, and Digital Marketing.",
+      "Explore WEBTEAMSERVICES core capabilities: Web Development, App Development, E-Commerce Development, Search Engine Optimization (SEO), and Digital Marketing.",
     alternates: { canonical: `${baseUrl}/services` },
   };
 }
@@ -24,22 +24,22 @@ export default function ServicesPage() {
   return (
     <div className="pt-20">
       <section
-        data-nav-theme="light"
-        className="bg-hero-aurora py-16 sm:py-24 text-[#17171C]"
+        data-nav-theme="dark"
+        className="bg-hero-cinema py-20 sm:py-28 text-white"
       >
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 space-y-6">
-          <span className="inline-block rounded-full glass-light px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5145CD]">
-            Complete Capabilities
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 space-y-8">
+          <span className="inline-block rounded-full border border-[#FF5100]/35 bg-[#FF5100]/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FF7020]">
+            Core Capabilities
           </span>
-          <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-light tracking-[-0.035em] max-w-4xl">
-            Eight Core Disciplines.{" "}
-            <span className="font-medium text-gradient-aurora">
-              One Unified Team.
+          <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-medium tracking-[-0.035em] max-w-4xl">
+            Five Core Disciplines.{" "}
+            <span className="text-gradient-orange">
+              Built for Digital Growth.
             </span>
           </h1>
-          <p className="max-w-2xl text-base sm:text-lg text-[#17171C]/75 leading-relaxed">
-            {settings.tagline} Explore each dedicated service experience below or
-            jump directly into its 3D product showcase.
+          <p className="max-w-2xl text-base sm:text-lg text-[#A1A1A1] leading-relaxed">
+            {settings.tagline} Explore every dedicated service experience below
+            or interact with our 3D carousel.
           </p>
 
           <div className="grid grid-cols-1 gap-5 pt-4 md:grid-cols-2 lg:grid-cols-3">
@@ -47,19 +47,19 @@ export default function ServicesPage() {
               <Link
                 key={s.id}
                 href={`/services/${s.slug}`}
-                className="group rounded-3xl glass-light p-7 flex flex-col justify-between gap-5 transition-transform duration-300 hover:-translate-y-1.5"
+                className="group rounded-3xl border border-white/12 bg-[#111111] p-7 flex flex-col justify-between gap-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#FF5100]/60"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5145CD]">
+                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF5100]">
                       {s.number}
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-[#17171C]/50 group-hover:text-[#5145CD]" />
+                    <ArrowUpRight className="h-4 w-4 text-[#A1A1A1] group-hover:text-[#FF7020]" />
                   </div>
-                  <h2 className="font-display text-2xl font-medium text-[#17171C]">
+                  <h2 className="font-display text-2xl font-medium text-white">
                     {s.title}
                   </h2>
-                  <p className="text-sm text-[#17171C]/75 leading-relaxed">
+                  <p className="text-sm text-[#A1A1A1] leading-relaxed">
                     {s.shortDesc}
                   </p>
                 </div>
@@ -68,7 +68,7 @@ export default function ServicesPage() {
                   {s.techStack.slice(0, 4).map((t) => (
                     <span
                       key={t}
-                      className="rounded-full bg-white/70 px-2.5 py-1 text-[11px] font-medium text-[#17171C]/80"
+                      className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white/80"
                     >
                       {t}
                     </span>
@@ -80,7 +80,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <InteractiveServiceExplorer services={services} />
+      <ServicesCarouselSection services={services} />
       <ContactSection settings={settings} services={services} />
     </div>
   );

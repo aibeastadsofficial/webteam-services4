@@ -12,6 +12,7 @@ import {
 import * as THREE from "three";
 import { StudioEnvironment, useViewportPerformance } from "./StudioEnvironment";
 import {
+  createScreenTexture,
   createWidescreenWebsiteTexture,
   type ScreenKind,
 } from "./ScreenTextures";
@@ -25,16 +26,16 @@ function RingGlbMesh({ color }: { color: string }) {
         (child as THREE.Mesh).material = new THREE.MeshStandardMaterial({
           color,
           emissive: color,
-          emissiveIntensity: 0.9,
-          metalness: 0.7,
-          roughness: 0.2,
+          emissiveIntensity: 1.05,
+          metalness: 0.78,
+          roughness: 0.18,
         });
       }
     });
     return copy;
   }, [scene, color]);
 
-  return <primitive object={cloned} scale={1.18} />;
+  return <primitive object={cloned} scale={1.16} />;
 }
 
 useGLTF.preload("/models/wts-ring.glb");
@@ -52,31 +53,38 @@ function HeroComposite({
 }) {
   const groupRef = useRef<THREE.Group>(null);
   const ringGroupRef = useRef<THREE.Group>(null);
-  const glassRef = useRef<THREE.Mesh>(null);
-  const badgeRef = useRef<THREE.Mesh>(null);
-  const serverNodeRef = useRef<THREE.Mesh>(null);
+  const phoneRef = useRef<THREE.Group>(null);
+  const dashboardRef = useRef<THREE.Group>(null);
+  const codeBlockRef = useRef<THREE.Mesh>(null);
 
-  const webTexture = useMemo(
+  const laptopTexture = useMemo(
     () => createWidescreenWebsiteTexture(screenKind),
     [screenKind]
+  );
+  const phoneTexture = useMemo(() => createScreenTexture("mobile"), []);
+  const dashTexture = useMemo(
+    () => createWidescreenWebsiteTexture("software"),
+    []
   );
 
   useEffect(() => {
     return () => {
-      webTexture.dispose();
+      laptopTexture.dispose();
+      phoneTexture.dispose();
+      dashTexture.dispose();
     };
-  }, [webTexture]);
+  }, [laptopTexture, phoneTexture, dashTexture]);
 
   useFrame(({ clock, camera }) => {
     const t = clock.getElapsedTime();
     const targetRotY =
-      Math.sin(t * 0.42) * 0.34 +
-      scrollProgress * Math.PI * 1.15 +
-      pointerOffset.current.x * 0.48;
+      Math.sin(t * 0.4) * 0.24 +
+      scrollProgress * 0.85 +
+      pointerOffset.current.x * 0.42;
     const targetRotX =
-      Math.sin(t * 0.52) * 0.08 +
-      scrollProgress * 0.28 +
-      pointerOffset.current.y * 0.28;
+      Math.sin(t * 0.48) * 0.06 +
+      scrollProgress * 0.2 +
+      pointerOffset.current.y * 0.22;
 
     if (groupRef.current) {
       groupRef.current.rotation.y = THREE.MathUtils.lerp(
@@ -94,162 +102,170 @@ function HeroComposite({
     if (ringGroupRef.current) {
       ringGroupRef.current.rotation.z = t * 0.22;
       ringGroupRef.current.rotation.x =
-        Math.PI * 0.36 + Math.sin(t * 0.4) * 0.12;
-      ringGroupRef.current.rotation.y = -t * 0.15;
+        Math.PI * 0.38 + Math.sin(t * 0.38) * 0.1;
+      ringGroupRef.current.rotation.y = -t * 0.14;
     }
 
-    if (glassRef.current) {
-      glassRef.current.position.z = 0.58 + Math.sin(t * 0.9) * 0.06;
+    if (phoneRef.current) {
+      phoneRef.current.position.y = -0.35 + Math.sin(t * 1.15) * 0.08;
     }
 
-    if (badgeRef.current) {
-      badgeRef.current.rotation.y = -t * 0.6;
-      badgeRef.current.rotation.x = t * 0.25;
+    if (dashboardRef.current) {
+      dashboardRef.current.position.z = 0.65 + Math.sin(t * 0.85) * 0.06;
     }
 
-    if (serverNodeRef.current) {
-      serverNodeRef.current.rotation.y = t * 0.45;
-      serverNodeRef.current.position.y = 0.85 + Math.sin(t * 1.1) * 0.08;
+    if (codeBlockRef.current) {
+      codeBlockRef.current.rotation.y = t * 0.55;
+      codeBlockRef.current.rotation.x = t * 0.3;
     }
 
-    const camX = Math.sin(scrollProgress * Math.PI * 0.5) * 0.8;
-    const camZ = 6.3 - scrollProgress * 0.6;
+    const camX = Math.sin(scrollProgress * Math.PI * 0.45) * 0.6;
+    const camZ = 6.5 - scrollProgress * 0.55;
     camera.position.x = THREE.MathUtils.lerp(camera.position.x, camX, 0.06);
     camera.position.z = THREE.MathUtils.lerp(camera.position.z, camZ, 0.06);
     camera.lookAt(0, 0, 0);
   });
 
-  const accentColor = theme === "dark" ? "#FFE2B5" : "#4868FF";
-  const ringColor = theme === "dark" ? "#4868FF" : "#5145CD";
-
   return (
     <>
       <group ref={groupRef}>
-        <Float speed={1.5} rotationIntensity={0.1} floatIntensity={0.26}>
-          {/* Flagship Widescreen IT Company Studio Display / Web Portal */}
-          <group position={[-0.1, 0.05, 0]}>
-            <RoundedBox args={[3.22, 2.08, 0.11]} radius={0.09} smoothness={6}>
+        <Float speed={1.4} rotationIntensity={0.08} floatIntensity={0.22}>
+          {/* 1. Floating Laptop Displaying Modern Website */}
+          <group position={[-0.12, 0.15, -0.08]} rotation={[0.06, 0.14, 0]}>
+            {/* Lid */}
+            <RoundedBox args={[3.15, 1.98, 0.08]} radius={0.07} smoothness={5}>
               <meshStandardMaterial
-                color={theme === "dark" ? "#1E234F" : "#C5C7D0"}
-                metalness={0.92}
-                roughness={0.16}
-              />
-            </RoundedBox>
-
-            {/* Minimalist Studio Stand Neck & Base */}
-            <mesh position={[0, -1.24, -0.06]}>
-              <boxGeometry args={[0.38, 0.52, 0.06]} />
-              <meshStandardMaterial
-                color={theme === "dark" ? "#262C63" : "#C5C7D0"}
+                color="#1E1E1E"
                 metalness={0.88}
                 roughness={0.2}
               />
-            </mesh>
-            <RoundedBox
-              args={[1.1, 0.05, 0.65]}
-              radius={0.02}
-              smoothness={4}
-              position={[0, -1.5, 0.04]}
-            >
-              <meshStandardMaterial
-                color={theme === "dark" ? "#1E234F" : "#D4D6E0"}
-                metalness={0.9}
-                roughness={0.18}
-              />
             </RoundedBox>
-
-            {/* Live IT & Software Website Screen */}
-            <mesh position={[0, 0, 0.062]}>
-              <planeGeometry args={[3.04, 1.9]} />
+            <mesh position={[0, 0, 0.048]}>
+              <planeGeometry args={[2.98, 1.82]} />
               <meshPhysicalMaterial
-                map={webTexture}
-                roughness={0.12}
+                map={laptopTexture}
+                roughness={0.1}
                 metalness={0.04}
                 clearcoat={1}
                 clearcoatRoughness={0.06}
               />
             </mesh>
+            {/* Laptop Base Deck */}
+            <RoundedBox
+              args={[3.18, 0.08, 1.65]}
+              radius={0.03}
+              smoothness={4}
+              position={[0, -1.03, 0.78]}
+              rotation={[0.08, 0, 0]}
+            >
+              <meshStandardMaterial
+                color="#1A1A1A"
+                metalness={0.86}
+                roughness={0.24}
+              />
+            </RoundedBox>
           </group>
 
-          {/* Floating Transparent SaaS & Cloud Glass Window */}
-          <mesh
-            ref={glassRef}
-            position={[1.18, -0.35, 0.58]}
-            rotation={[0, -0.22, 0]}
+          {/* 2. Floating Smartphone Displaying Mobile App */}
+          <group
+            ref={phoneRef}
+            position={[-1.65, -0.35, 0.72]}
+            rotation={[-0.04, 0.34, -0.06]}
           >
-            <boxGeometry args={[1.48, 0.96, 0.035]} />
-            <meshPhysicalMaterial
-              color={theme === "dark" ? "#E5E0F2" : "#FFFFFF"}
-              transparent
-              opacity={0.44}
-              transmission={0.75}
-              thickness={0.4}
-              roughness={0.08}
-              ior={1.48}
-              clearcoat={1}
-            />
-          </mesh>
-          <mesh position={[1.18, -0.35, 0.605]} rotation={[0, -0.22, 0]}>
-            <planeGeometry args={[1.34, 0.84]} />
-            <meshBasicMaterial map={webTexture} transparent opacity={0.85} />
-          </mesh>
+            <RoundedBox args={[0.92, 1.82, 0.09]} radius={0.12} smoothness={5}>
+              <meshStandardMaterial
+                color="#181818"
+                metalness={0.9}
+                roughness={0.16}
+              />
+            </RoundedBox>
+            <mesh position={[0, 0, 0.05]}>
+              <planeGeometry args={[0.82, 1.68]} />
+              <meshPhysicalMaterial
+                map={phoneTexture}
+                roughness={0.1}
+                clearcoat={1}
+              />
+            </mesh>
+          </group>
 
-          {/* Floating Cloud / Server Architecture Glass Cube */}
-          <mesh ref={serverNodeRef} position={[1.42, 0.85, 0.42]}>
-            <boxGeometry args={[0.42, 0.42, 0.42]} />
-            <meshPhysicalMaterial
-              color={accentColor}
-              transparent
-              opacity={0.55}
-              transmission={0.65}
-              roughness={0.1}
-              clearcoat={1}
-            />
-          </mesh>
+          {/* 3. Interactive Software Dashboard Glass Panel */}
+          <group
+            ref={dashboardRef}
+            position={[1.38, -0.25, 0.65]}
+            rotation={[0, -0.28, 0]}
+          >
+            <RoundedBox args={[1.48, 0.96, 0.04]} radius={0.06} smoothness={4}>
+              <meshPhysicalMaterial
+                color="#FFFFFF"
+                transparent
+                opacity={0.24}
+                transmission={0.7}
+                thickness={0.35}
+                roughness={0.08}
+                ior={1.45}
+                clearcoat={1}
+              />
+            </RoundedBox>
+            <mesh position={[0, 0, 0.025]}>
+              <planeGeometry args={[1.36, 0.85]} />
+              <meshBasicMaterial map={dashTexture} transparent opacity={0.92} />
+            </mesh>
+          </group>
 
-          {/* Glowing WEBTEAMSERVICES Core Emblem */}
-          <mesh ref={badgeRef} position={[-1.58, -0.68, 0.52]}>
+          {/* 4. Floating Orange Code Node & Accent Emblem */}
+          <mesh ref={codeBlockRef} position={[1.45, 1.02, 0.38]}>
             <octahedronGeometry args={[0.28, 0]} />
             <meshStandardMaterial
-              color={accentColor}
-              emissive={accentColor}
-              emissiveIntensity={1.4}
-              metalness={0.4}
+              color="#FF5100"
+              emissive="#FF5100"
+              emissiveIntensity={1.5}
+              metalness={0.35}
               roughness={0.15}
+            />
+          </mesh>
+
+          <mesh position={[-1.42, 0.98, 0.28]} rotation={[0.4, 0.5, 0.2]}>
+            <boxGeometry args={[0.34, 0.34, 0.34]} />
+            <meshPhysicalMaterial
+              color="#FF7020"
+              transparent
+              opacity={0.62}
+              transmission={0.55}
+              roughness={0.12}
+              clearcoat={1}
             />
           </mesh>
         </Float>
 
-        {/* Orbital Glowing Ring (.glb mesh + halo) */}
+        {/* Orbital Glowing Orange Ring */}
         <group ref={ringGroupRef}>
           <Suspense fallback={null}>
-            <RingGlbMesh color={ringColor} />
+            <RingGlbMesh color="#FF5100" />
           </Suspense>
           <mesh scale={1.18}>
-            <torusGeometry args={[1.85, 0.015, 16, 96]} />
-            <meshBasicMaterial color={accentColor} transparent opacity={0.55} />
+            <torusGeometry args={[1.95, 0.014, 16, 96]} />
+            <meshBasicMaterial color="#FF7020" transparent opacity={0.6} />
           </mesh>
         </group>
       </group>
 
-      {theme === "dark" ? (
-        <Sparkles
-          count={38}
-          scale={6.5}
-          size={2.2}
-          speed={0.35}
-          color="#FFE2B5"
-          opacity={0.55}
-        />
-      ) : null}
+      <Sparkles
+        count={42}
+        scale={6.8}
+        size={2.2}
+        speed={0.35}
+        color="#FF7020"
+        opacity={0.65}
+      />
 
       <ContactShadows
-        position={[0, -2.05, 0]}
-        opacity={theme === "dark" ? 0.55 : 0.28}
-        scale={8.5}
-        blur={2.6}
+        position={[0, -2.0, 0]}
+        opacity={theme === "dark" ? 0.65 : 0.28}
+        scale={9}
+        blur={2.5}
         far={4}
-        color={theme === "dark" ? "#080C26" : "#5145CD"}
+        color="#FF5100"
       />
     </>
   );
@@ -258,7 +274,7 @@ function HeroComposite({
 export default function HeroProductStage({
   screenKind = "hero",
   scrollProgress = 0,
-  theme = "light",
+  theme = "dark",
   className = "",
 }: {
   screenKind?: ScreenKind;
@@ -268,9 +284,10 @@ export default function HeroProductStage({
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const pointerOffset = useRef({ x: 0, y: 0 });
-  const { inView, canUseWebGL } = useViewportPerformance(containerRef);
+  const { inView, canUseWebGL, isMobile } = useViewportPerformance(containerRef);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (isMobile) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
@@ -286,24 +303,22 @@ export default function HeroProductStage({
       ref={containerRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className={`relative h-[380px] sm:h-[480px] lg:h-[580px] w-full select-none touch-pan-y ${className}`}
+      className={`relative h-[370px] sm:h-[460px] lg:h-[570px] w-full select-none touch-pan-y ${className}`}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-6 rounded-full blur-3xl transition-colors duration-700"
+        className="pointer-events-none absolute inset-6 rounded-full blur-3xl"
         style={{
           background:
-            theme === "dark"
-              ? "radial-gradient(circle, rgba(72,104,255,0.42) 0%, rgba(81,69,205,0.22) 55%, transparent 75%)"
-              : "radial-gradient(circle, rgba(245,214,196,0.75) 0%, rgba(229,224,242,0.55) 55%, transparent 75%)",
+            "radial-gradient(circle, rgba(255,81,0,0.34) 0%, rgba(140,36,0,0.18) 55%, transparent 78%)",
         }}
       />
 
-      {canUseWebGL ? (
+      {canUseWebGL && !isMobile ? (
         <Canvas
           dpr={[1, 1.75]}
           frameloop={inView ? "always" : "demand"}
-          camera={{ position: [0, 0.15, 6.3], fov: 38 }}
+          camera={{ position: [0, 0.12, 6.5], fov: 38 }}
           gl={{
             antialias: true,
             alpha: true,
@@ -319,27 +334,56 @@ export default function HeroProductStage({
           />
         </Canvas>
       ) : (
-        <div className="flex h-full w-full items-center justify-center p-6">
-          <div
-            className={`relative flex h-60 w-80 flex-col justify-between rounded-3xl p-6 shadow-2xl transition-transform duration-700 ${
-              theme === "dark"
-                ? "glass-dark text-white"
-                : "glass-light text-[#17171C]"
-            }`}
-          >
-            <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">
-              <span>WEBTEAMSERVICES</span>
-              <span className="h-2 w-2 rounded-full bg-[#4868FF]" />
+        /* Lightweight Mobile & Reduced-Motion Floating Composition */
+        <div className="relative flex h-full w-full items-center justify-center p-4">
+          <div className="relative w-full max-w-[340px] sm:max-w-[400px]">
+            {/* Floating Laptop Mockup */}
+            <div className="rounded-2xl border border-white/15 bg-[#121212]/90 p-4 shadow-[0_24px_60px_-15px_rgba(255,81,0,0.35)] backdrop-blur-xl">
+              <div className="flex items-center justify-between pb-3 border-b border-white/10">
+                <div className="flex gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-[#FF5100]" />
+                  <span className="h-2 w-2 rounded-full bg-[#FF7020]" />
+                  <span className="h-2 w-2 rounded-full bg-white/30" />
+                </div>
+                <span className="text-[10px] font-mono text-[#A1A1A1]">
+                  webteamservices.dev
+                </span>
+              </div>
+              <div className="pt-4 space-y-2.5">
+                <span className="inline-block rounded-full bg-[#FF5100]/20 px-2.5 py-1 text-[10px] font-semibold text-[#FF7020]">
+                  IT &amp; SOFTWARE
+                </span>
+                <p className="font-display text-lg font-medium text-white">
+                  Full-Stack Web, Mobile &amp; Cloud Systems
+                </p>
+                <div className="grid grid-cols-3 gap-2 pt-1">
+                  <div className="h-12 rounded-xl bg-white/5 border border-white/10 p-2">
+                    <div className="h-1.5 w-8 rounded bg-[#FF5100]" />
+                  </div>
+                  <div className="h-12 rounded-xl bg-white/5 border border-white/10 p-2">
+                    <div className="h-1.5 w-10 rounded bg-[#FF7020]" />
+                  </div>
+                  <div className="h-12 rounded-xl bg-white/5 border border-white/10 p-2">
+                    <div className="h-1.5 w-7 rounded bg-white/50" />
+                  </div>
+                </div>
+              </div>
             </div>
-            <div className="space-y-1.5">
-              <p className="font-display text-2xl font-medium">
-                IT &amp; Software Solutions
-              </p>
-              <p className="text-xs opacity-75">
-                Websites · Custom Software · Cloud · SEO · AI · Apps
-              </p>
+
+            {/* Floating Smartphone Chip */}
+            <div className="absolute -bottom-5 -left-2 w-36 rounded-2xl border border-[#FF5100]/40 bg-[#080808]/95 p-3 shadow-2xl backdrop-blur-xl">
+              <div className="text-[9px] font-semibold uppercase tracking-wider text-[#FF7020]">
+                Mobile App
+              </div>
+              <div className="mt-1 text-xs font-semibold text-white">
+                iOS &amp; Android
+              </div>
             </div>
-            <div className="h-14 rounded-2xl bg-gradient-to-r from-[#4868FF]/30 via-[#5145CD]/25 to-[#F5D6C4]/40" />
+
+            {/* Floating Code Token */}
+            <div className="absolute -top-4 -right-2 rounded-xl border border-white/15 bg-[#161616]/95 px-3 py-2 font-mono text-[10px] text-[#FF7020] shadow-xl">
+              &lt;Scale3D /&gt;
+            </div>
           </div>
         </div>
       )}

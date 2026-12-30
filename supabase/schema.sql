@@ -27,6 +27,13 @@ create table if not exists public.projects (
   json jsonb not null
 );
 
+create table if not exists public.blog_posts (
+  id text primary key,
+  slug text unique not null,
+  published_at timestamptz not null default now(),
+  json jsonb not null
+);
+
 create table if not exists public.ai_videos (
   id text primary key,
   sort_order integer not null default 0,
@@ -68,6 +75,7 @@ alter table public.settings enable row level security;
 alter table public.stats enable row level security;
 alter table public.services enable row level security;
 alter table public.projects enable row level security;
+alter table public.blog_posts enable row level security;
 alter table public.ai_videos enable row level security;
 alter table public.testimonials enable row level security;
 alter table public.team enable row level security;

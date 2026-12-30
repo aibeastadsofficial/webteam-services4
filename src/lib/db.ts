@@ -5,6 +5,7 @@ import crypto from "node:crypto";
 import type {
   AIVideoItem,
   AgencySnapshot,
+  BlogPostItem,
   CompanyStat,
   EnquiryItem,
   EnquiryStatus,
@@ -18,6 +19,7 @@ import type {
 } from "@/types/agency";
 import {
   SEED_AI_VIDEOS,
+  SEED_BLOG_POSTS,
   SEED_MEDIA,
   SEED_PAGES,
   SEED_PROJECTS,
@@ -44,6 +46,7 @@ interface MemoryStore {
   stats: CompanyStat[];
   services: ServiceItem[];
   projects: ProjectItem[];
+  blogPosts: BlogPostItem[];
   aiVideos: AIVideoItem[];
   testimonials: TestimonialItem[];
   team: TeamMember[];
@@ -75,6 +78,7 @@ function getMemoryStore(): MemoryStore {
       stats: structuredClone(SEED_STATS),
       services: structuredClone(SEED_SERVICES),
       projects: structuredClone(SEED_PROJECTS),
+      blogPosts: structuredClone(SEED_BLOG_POSTS),
       aiVideos: structuredClone(SEED_AI_VIDEOS),
       testimonials: structuredClone(SEED_TESTIMONIALS),
       team: structuredClone(SEED_TEAM),
@@ -140,6 +144,12 @@ function getDb(): SqliteDb | null {
         sort_order INTEGER NOT NULL DEFAULT 0,
         json TEXT NOT NULL
       );
+      CREATE TABLE IF NOT EXISTS blog_posts (
+        id TEXT PRIMARY KEY,
+        slug TEXT UNIQUE NOT NULL,
+        published_at TEXT NOT NULL,
+        json TEXT NOT NULL
+      );
       CREATE TABLE IF NOT EXISTS ai_videos (
         id TEXT PRIMARY KEY,
         sort_order INTEGER NOT NULL DEFAULT 0,
@@ -184,13 +194,33 @@ function getDb(): SqliteDb | null {
 
 function seedIfEmpty(db: SqliteDb) {
   const existingSettings = db
-    .prepare("SELECT id FROM settings WHERE id = 'default'")
-    .get();
+    .prepare("SELECT json FROM settings WHERE id = 'default'")
+    .get() as { json: string } | undefined;
   if (!existingSettings) {
     db.prepare("INSERT OR IGNORE INTO settings (id, json) VALUES (?, ?)").run(
       "default",
       JSON.stringify(SEED_SETTINGS)
     );
+  } else {
+    // Refresh legacy tagline/heroIntro from earlier seed if unchanged
+    const parsed = JSON.parse(existingSettings.json) as SiteSettings;
+    if (
+      parsed.tagline === "Building Digital Experiences Beyond Expectations." ||
+      parsed.ogImage === "/images/project-3d.svg"
+    ) {
+      db.prepare("INSERT OR REPLACE INTO settings (id, json) VALUES (?, ?)").run(
+        "default",
+        JSON.stringify({
+          ...parsed,
+          tagline: SEED_SETTINGS.tagline,
+          secondaryTagline: SEED_SETTINGS.secondaryTagline,
+          heroIntro: SEED_SETTINGS.heroIntro,
+          seoTitle: SEED_SETTINGS.seoTitle,
+          seoDescription: SEED_SETTINGS.seoDescription,
+          ogImage: SEED_SETTINGS.ogImage,
+        })
+      );
+    }
   }
 
   const statCount = db.prepare("SELECT COUNT(*) as c FROM stats").get() as {
@@ -208,51 +238,50 @@ function seedIfEmpty(db: SqliteDb) {
   const srvCount = db.prepare("SELECT COUNT(*) as c FROM services").get() as {
     c: number;
   };
-  if (srvCount.c === 0) {
+  const needsServiceRefresh = db
+    .prepare("SELECT id FROM services WHERE slug = 'website-development' LIMIT 1")
+    .get();
+  if (srvCount.c === 0 || needsServiceRefresh) {
+    if (needsServiceRefresh) {
+      db.prepare("DELETE FROM services").run();
+    }
     const stmt = db.prepare(
       "INSERT OR IGNORE INTO services (id, slug, sort_order, json) VALUES (?, ?, ?, ?)"
     );
     for (const s of SEED_SERVICES) {
       stmt.run(s.id, s.slug, s.sortOrder, JSON.stringify(s));
     }
-  } else {
-    const ecomSrv = SEED_SERVICES.find((s) => s.id === "srv-ecommerce");
-    if (ecomSrv) {
-      db.prepare(
-        "INSERT OR IGNORE INTO services (id, slug, sort_order, json) VALUES (?, ?, ?, ?)"
-      ).run(
-        ecomSrv.id,
-        ecomSrv.slug,
-        ecomSrv.sortOrder,
-        JSON.stringify(ecomSrv)
-      );
-    }
   }
 
   const projCount = db.prepare("SELECT COUNT(*) as c FROM projects").get() as {
     c: number;
   };
-  if (projCount.c === 0) {
+  const needsPortfolioRefresh = db
+    .prepare(
+      "SELECT id FROM projects WHERE slug = 'aura-web-development-demo' LIMIT 1"
+    )
+    .get();
+  if (projCount.c === 0 || needsPortfolioRefresh) {
+    if (needsPortfolioRefresh) {
+      db.prepare("DELETE FROM projects").run();
+    }
     const stmt = db.prepare(
       "INSERT OR IGNORE INTO projects (id, slug, sort_order, json) VALUES (?, ?, ?, ?)"
     );
     for (const p of SEED_PROJECTS) {
       stmt.run(p.id, p.slug, p.sortOrder, JSON.stringify(p));
     }
-  } else {
-    const needsPortfolioMigration = db
-      .prepare(
-        "SELECT id FROM projects WHERE id IN ('proj-pulse-mobile', 'proj-nova-web', 'proj-it-software') LIMIT 1"
-      )
-      .get();
-    if (needsPortfolioMigration) {
-      db.prepare("DELETE FROM projects").run();
-      const stmt = db.prepare(
-        "INSERT OR IGNORE INTO projects (id, slug, sort_order, json) VALUES (?, ?, ?, ?)"
-      );
-      for (const p of SEED_PROJECTS) {
-        stmt.run(p.id, p.slug, p.sortOrder, JSON.stringify(p));
-      }
+  }
+
+  const postCount = db.prepare("SELECT COUNT(*) as c FROM blog_posts").get() as {
+    c: number;
+  };
+  if (postCount.c === 0) {
+    const stmt = db.prepare(
+      "INSERT OR IGNORE INTO blog_posts (id, slug, published_at, json) VALUES (?, ?, ?, ?)"
+    );
+    for (const post of SEED_BLOG_POSTS) {
+      stmt.run(post.id, post.slug, post.publishedAt, JSON.stringify(post));
     }
   }
 
@@ -313,6 +342,14 @@ function seedIfEmpty(db: SqliteDb) {
     );
     for (const p of SEED_PAGES) {
       stmt.run(p.slug, JSON.stringify(p));
+    }
+  } else {
+    const blogPage = SEED_PAGES.find((p) => p.slug === "blog");
+    if (blogPage) {
+      db.prepare("INSERT OR IGNORE INTO pages (slug, json) VALUES (?, ?)").run(
+        blogPage.slug,
+        JSON.stringify(blogPage)
+      );
     }
   }
 }
@@ -411,13 +448,19 @@ export function listServices(): ServiceItem[] {
 }
 
 export function getServiceBySlug(slug: string): ServiceItem | null {
+  const normalizedSlug =
+    slug === "website-development" ? "web-development" : slug;
   const db = getDb();
   if (!db) {
-    return getMemoryStore().services.find((s) => s.slug === slug) ?? null;
+    return (
+      getMemoryStore().services.find(
+        (s) => s.slug === slug || s.slug === normalizedSlug
+      ) ?? null
+    );
   }
   const row = db
-    .prepare("SELECT json FROM services WHERE slug = ?")
-    .get(slug) as { json: string } | undefined;
+    .prepare("SELECT json FROM services WHERE slug = ? OR slug = ? LIMIT 1")
+    .get(slug, normalizedSlug) as { json: string } | undefined;
   return row ? (JSON.parse(row.json) as ServiceItem) : null;
 }
 
@@ -502,6 +545,65 @@ export function deleteProject(id: string): boolean {
     return true;
   }
   db.prepare("DELETE FROM projects WHERE id = ?").run(id);
+  return true;
+}
+
+export function listBlogPosts(publishedOnly = false): BlogPostItem[] {
+  const db = getDb();
+  let items: BlogPostItem[];
+  if (!db) {
+    items = [...getMemoryStore().blogPosts].sort(
+      (a, b) =>
+        new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+    );
+  } else {
+    const rows = db
+      .prepare("SELECT json FROM blog_posts ORDER BY published_at DESC")
+      .all() as { json: string }[];
+    items = rows.map((r) => JSON.parse(r.json) as BlogPostItem);
+  }
+  return publishedOnly ? items.filter((p) => p.isPublished) : items;
+}
+
+export function getBlogPostBySlug(slug: string): BlogPostItem | null {
+  const db = getDb();
+  if (!db) {
+    return getMemoryStore().blogPosts.find((p) => p.slug === slug) ?? null;
+  }
+  const row = db
+    .prepare("SELECT json FROM blog_posts WHERE slug = ?")
+    .get(slug) as { json: string } | undefined;
+  return row ? (JSON.parse(row.json) as BlogPostItem) : null;
+}
+
+export function upsertBlogPost(item: BlogPostItem): BlogPostItem {
+  const db = getDb();
+  const record: BlogPostItem = {
+    ...item,
+    id: item.id || `post-${crypto.randomUUID().slice(0, 8)}`,
+    publishedAt: item.publishedAt || new Date().toISOString(),
+  };
+  if (!db) {
+    const store = getMemoryStore();
+    const idx = store.blogPosts.findIndex((p) => p.id === record.id);
+    if (idx >= 0) store.blogPosts[idx] = record;
+    else store.blogPosts.unshift(record);
+    return record;
+  }
+  db.prepare(
+    "INSERT OR REPLACE INTO blog_posts (id, slug, published_at, json) VALUES (?, ?, ?, ?)"
+  ).run(record.id, record.slug, record.publishedAt, JSON.stringify(record));
+  return record;
+}
+
+export function deleteBlogPost(id: string): boolean {
+  const db = getDb();
+  if (!db) {
+    const store = getMemoryStore();
+    store.blogPosts = store.blogPosts.filter((p) => p.id !== id);
+    return true;
+  }
+  db.prepare("DELETE FROM blog_posts WHERE id = ?").run(id);
   return true;
 }
 
@@ -791,6 +893,7 @@ export function getAgencySnapshot(): AgencySnapshot {
     stats: listStats(),
     services: listServices(),
     projects: listProjects(),
+    blogPosts: listBlogPosts(false),
     aiVideos: listAIVideos(),
     testimonials: listTestimonials(),
     team: listTeam(),

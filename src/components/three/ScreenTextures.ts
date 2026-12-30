@@ -6,6 +6,7 @@ export type ScreenKind =
   | "seo"
   | "app"
   | "mobile"
+  | "ecommerce"
   | "ai-video"
   | "software"
   | "marketing";
@@ -22,168 +23,170 @@ export function createWidescreenWebsiteTexture(
     return new THREE.CanvasTexture(canvas);
   }
 
-  const isDark =
-    kind === "ai-video" || kind === "software" || kind === "seo" || kind === "mobile";
+  const isLight = kind === "web" || kind === "ecommerce";
 
-  // Background gradient matching site palette
+  // Background gradient
   const grad = ctx.createLinearGradient(0, 0, 1024, 640);
-  if (isDark) {
-    grad.addColorStop(0, "#080C26");
-    grad.addColorStop(0.55, "#171B48");
-    grad.addColorStop(1, "#0D1238");
+  if (isLight) {
+    grad.addColorStop(0, "#FFFFFF");
+    grad.addColorStop(0.6, "#F5F5F5");
+    grad.addColorStop(1, "#FFE6D8");
   } else {
-    grad.addColorStop(0, "#F8F7FA");
-    grad.addColorStop(0.55, "#E5E0F2");
-    grad.addColorStop(1, "#F5D6C4");
+    grad.addColorStop(0, "#080808");
+    grad.addColorStop(0.6, "#121212");
+    grad.addColorStop(1, "#2A0C00");
   }
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 1024, 640);
 
-  // Atmospheric orb
-  const orb = ctx.createRadialGradient(780, 170, 20, 780, 170, 320);
+  // Orange radial glow
+  const orb = ctx.createRadialGradient(840, 520, 20, 840, 520, 360);
   orb.addColorStop(
     0,
-    isDark ? "rgba(72, 104, 255, 0.42)" : "rgba(81, 69, 205, 0.2)"
+    isLight ? "rgba(255, 81, 0, 0.25)" : "rgba(255, 81, 0, 0.52)"
   );
   orb.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = orb;
   ctx.fillRect(0, 0, 1024, 640);
 
-  // Top browser chrome bar
-  ctx.fillStyle = isDark ? "rgba(255,255,255,0.07)" : "rgba(255,255,255,0.72)";
-  ctx.fillRect(0, 0, 1024, 58);
-  ctx.strokeStyle = isDark ? "rgba(255,255,255,0.12)" : "rgba(23,23,28,0.08)";
+  // Top browser chrome
+  ctx.fillStyle = isLight ? "rgba(8,8,8,0.04)" : "rgba(255,255,255,0.06)";
+  ctx.fillRect(0, 0, 1024, 54);
+  ctx.strokeStyle = isLight ? "rgba(8,8,8,0.08)" : "rgba(255,255,255,0.1)";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(0, 58);
-  ctx.lineTo(1024, 58);
+  ctx.moveTo(0, 54);
+  ctx.lineTo(1024, 54);
   ctx.stroke();
 
-  // Browser window dots
-  ["#F5D6C4", "#FFE2B5", "#4868FF"].forEach((col, i) => {
-    ctx.fillStyle = col;
-    ctx.beginPath();
-    ctx.arc(34 + i * 22, 29, 6.5, 0, Math.PI * 2);
-    ctx.fill();
-  });
+  ["#FF5100", "#FF7020", isLight ? "#A1A1A1" : "rgba(255,255,255,0.35)"].forEach(
+    (col, i) => {
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.arc(34 + i * 22, 27, 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  );
 
-  // URL bar pill
-  ctx.fillStyle = isDark ? "rgba(8,12,38,0.65)" : "rgba(23,23,28,0.06)";
-  roundRect(ctx, 130, 14, 340, 30, 15);
+  // URL bar
+  ctx.fillStyle = isLight ? "rgba(255,255,255,0.85)" : "rgba(8,8,8,0.75)";
+  roundRect(ctx, 130, 12, 340, 30, 15);
   ctx.fill();
-  ctx.fillStyle = isDark ? "rgba(255,255,255,0.75)" : "rgba(23,23,28,0.65)";
-  ctx.font = "500 14px Inter, sans-serif";
-  ctx.fillText("webteamservices.com  ·  IT & Software", 150, 34);
+  ctx.fillStyle = isLight ? "#080808" : "#A1A1A1";
+  ctx.font = "500 13px Inter, sans-serif";
+  ctx.fillText("webteamservices.com  ·  IT & Software", 150, 32);
 
-  // Brand title in navbar
-  ctx.fillStyle = isDark ? "#FFFFFF" : "#17171C";
-  ctx.font = "600 18px Inter, sans-serif";
-  ctx.fillText("WEBTEAMSERVICES", 56, 108);
+  // Brand
+  ctx.fillStyle = isLight ? "#080808" : "#FFFFFF";
+  ctx.font = "700 17px Space Grotesk, Inter, sans-serif";
+  ctx.fillText("WEBTEAMSERVICES", 56, 104);
 
-  // Pill badge
-  ctx.fillStyle = isDark ? "rgba(255,226,181,0.16)" : "rgba(81,69,205,0.12)";
-  roundRect(ctx, 56, 132, 310, 34, 17);
+  // Badge
+  ctx.fillStyle = isLight ? "rgba(255,81,0,0.12)" : "rgba(255,81,0,0.22)";
+  roundRect(ctx, 56, 126, 290, 32, 16);
   ctx.fill();
-  ctx.fillStyle = isDark ? "#FFE2B5" : "#5145CD";
-  ctx.font = "600 14px Inter, sans-serif";
+  ctx.fillStyle = "#FF5100";
+  ctx.font = "600 13px Inter, sans-serif";
   const badgeMap: Record<ScreenKind, string> = {
-    hero: "IT & SOFTWARE COMPANY WEBSITE",
-    web: "WEB DESIGN & ARCHITECTURE",
-    seo: "SEO VISIBILITY ENGINE",
-    app: "CUSTOM APPLICATION SUITE",
-    mobile: "CROSS-PLATFORM SOLUTIONS",
-    "ai-video": "AI VIDEO & AUTOMATION",
-    software: "ENTERPRISE ERP & SAAS",
-    marketing: "DIGITAL GROWTH SYSTEMS",
+    hero: "IT & SOFTWARE ENGINEERING",
+    web: "WEB DEVELOPMENT PLATFORM",
+    seo: "TECHNICAL SEO & ANALYTICS",
+    app: "MOBILE & CLOUD APPLICATION",
+    mobile: "ANDROID & IOS APPS",
+    ecommerce: "E-COMMERCE STOREFRONT",
+    "ai-video": "CREATIVE MEDIA STUDIO",
+    software: "ENTERPRISE SOFTWARE",
+    marketing: "DIGITAL GROWTH ENGINE",
   };
-  ctx.fillText(badgeMap[kind], 74, 154);
+  ctx.fillText(badgeMap[kind], 74, 147);
 
-  // Hero heading on website canvas
-  ctx.fillStyle = isDark ? "#FFFFFF" : "#17171C";
-  ctx.font = "600 46px Plus Jakarta Sans, Inter, sans-serif";
+  // Headline
+  ctx.fillStyle = isLight ? "#080808" : "#FFFFFF";
+  ctx.font = "600 44px Space Grotesk, Inter, sans-serif";
   const titles: Record<ScreenKind, [string, string]> = {
-    hero: ["Enterprise IT &", "Software Solutions."],
-    web: ["Websites That", "Make an Impact."],
-    seo: ["Be Found.", "Be Chosen."],
-    app: ["Powerful Apps.", "Seamless Systems."],
-    mobile: ["Connected Web &", "Mobile Platforms."],
-    "ai-video": ["AI Video &", "Smart Content."],
-    software: ["Software Built", "Around Business."],
-    marketing: ["Turn Attention", "Into Growth."],
+    hero: ["Technology that", "drives growth."],
+    web: ["Websites Built", "for Performance."],
+    seo: ["Search Authority.", "Organic Reach."],
+    app: ["Mobile & Web", "Applications."],
+    mobile: ["Android & iOS", "Experiences."],
+    ecommerce: ["Digital Commerce", "Ready to Scale."],
+    "ai-video": ["Intelligent", "Visual Stories."],
+    software: ["Custom Systems", "Built to Scale."],
+    marketing: ["Campaigns That", "Convert Leads."],
   };
-  ctx.fillText(titles[kind][0], 56, 224);
-  ctx.fillText(titles[kind][1], 56, 276);
+  ctx.fillText(titles[kind][0], 56, 218);
+  ctx.fillStyle = "#FF5100";
+  ctx.fillText(titles[kind][1], 56, 268);
 
   // Subtitle
-  ctx.fillStyle = isDark ? "#C5C7D0" : "rgba(23,23,28,0.7)";
-  ctx.font = "400 17px Inter, sans-serif";
-  ctx.fillText("Websites · Custom Software · Cloud · SEO · AI", 56, 316);
+  ctx.fillStyle = isLight ? "rgba(8,8,8,0.68)" : "#A1A1A1";
+  ctx.font = "400 16px Inter, sans-serif";
+  ctx.fillText("Web · Mobile Apps · E-Commerce · SEO · Digital Marketing", 56, 308);
 
-  // Right-side modular architecture preview panel
-  ctx.fillStyle = isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.72)";
-  roundRect(ctx, 560, 102, 412, 260, 26);
+  // Right-side modular dashboard block
+  ctx.fillStyle = isLight ? "rgba(8,8,8,0.04)" : "rgba(255,255,255,0.05)";
+  roundRect(ctx, 560, 96, 412, 262, 24);
   ctx.fill();
-  ctx.strokeStyle = isDark ? "rgba(255,255,255,0.16)" : "rgba(23,23,28,0.08)";
+  ctx.strokeStyle = "rgba(255,81,0,0.38)";
   ctx.lineWidth = 1.5;
   ctx.stroke();
 
   if (kind === "seo" || kind === "marketing") {
-    const bars = [75, 110, 98, 145, 170, 195];
+    const bars = [72, 108, 96, 142, 174, 202];
     bars.forEach((h, i) => {
       const g = ctx.createLinearGradient(0, 326 - h, 0, 326);
-      g.addColorStop(0, "#4868FF");
-      g.addColorStop(1, "#5145CD");
+      g.addColorStop(0, "#FF7020");
+      g.addColorStop(1, "#FF5100");
       ctx.fillStyle = g;
-      roundRect(ctx, 594 + i * 58, 326 - h, 38, h, 10);
+      roundRect(ctx, 594 + i * 58, 326 - h, 36, h, 10);
       ctx.fill();
     });
   } else {
-    // Code & System Architecture blocks
-    ctx.fillStyle = isDark ? "rgba(72,104,255,0.34)" : "rgba(81,69,205,0.16)";
-    roundRect(ctx, 588, 130, 172, 92, 16);
+    ctx.fillStyle = "rgba(255,81,0,0.22)";
+    roundRect(ctx, 588, 126, 172, 92, 16);
     ctx.fill();
-    ctx.fillStyle = isDark ? "rgba(255,226,181,0.22)" : "rgba(245,214,196,0.75)";
-    roundRect(ctx, 774, 130, 170, 92, 16);
+    ctx.fillStyle = isLight ? "rgba(8,8,8,0.07)" : "rgba(255,255,255,0.08)";
+    roundRect(ctx, 774, 126, 170, 92, 16);
     ctx.fill();
-    ctx.fillStyle = isDark ? "rgba(255,255,255,0.12)" : "rgba(23,23,28,0.08)";
-    roundRect(ctx, 588, 236, 356, 98, 16);
+    ctx.fillStyle = isLight ? "rgba(8,8,8,0.05)" : "rgba(255,255,255,0.06)";
+    roundRect(ctx, 588, 234, 356, 98, 16);
     ctx.fill();
 
-    ctx.fillStyle = isDark ? "#FFFFFF" : "#17171C";
-    ctx.font = "600 15px Inter, sans-serif";
-    ctx.fillText("Web Platforms", 608, 174);
-    ctx.fillText("AI & Cloud", 794, 174);
-    ctx.fillText("Custom Software · APIs · Databases", 608, 290);
+    ctx.fillStyle = isLight ? "#080808" : "#FFFFFF";
+    ctx.font = "600 14px Inter, sans-serif";
+    ctx.fillText("Next.js + 3D", 608, 172);
+    ctx.fillText("Cloud & APIs", 794, 172);
+    ctx.fillStyle = "#FF7020";
+    ctx.fillText("System Status: Production Ready", 608, 288);
   }
 
-  // Bottom 3 IT service cards
+  // Bottom 3 service modules
   const cards = [
-    { label: "01 · Website Development", sub: "Next.js · Three.js · UI/UX" },
-    { label: "02 · Software & SaaS", sub: "CRM · ERP · Cloud APIs" },
-    { label: "03 · SEO & AI Solutions", sub: "Search · AI Video · Growth" },
+    { label: "01 · Web Platforms", sub: "Next.js · TypeScript · CMS" },
+    { label: "02 · Mobile & Commerce", sub: "Flutter · React Native · Stores" },
+    { label: "03 · SEO & Growth", sub: "Search · Meta & Google Ads" },
   ];
   cards.forEach((c, idx) => {
     const x = 56 + idx * 310;
-    ctx.fillStyle = isDark ? "rgba(255,255,255,0.07)" : "rgba(255,255,255,0.76)";
-    roundRect(ctx, x, 412, 292, 138, 22);
+    ctx.fillStyle = isLight ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.05)";
+    roundRect(ctx, x, 408, 292, 138, 20);
     ctx.fill();
-    ctx.strokeStyle = isDark ? "rgba(255,255,255,0.14)" : "rgba(23,23,28,0.08)";
+    ctx.strokeStyle = isLight ? "rgba(8,8,8,0.08)" : "rgba(255,255,255,0.1)";
     ctx.stroke();
 
-    ctx.fillStyle = isDark ? "#FFE2B5" : "#5145CD";
-    ctx.font = "600 16px Inter, sans-serif";
-    ctx.fillText(c.label, x + 22, 464);
+    ctx.fillStyle = "#FF5100";
+    ctx.font = "600 15px Inter, sans-serif";
+    ctx.fillText(c.label, x + 22, 460);
 
-    ctx.fillStyle = isDark ? "#C5C7D0" : "rgba(23,23,28,0.72)";
+    ctx.fillStyle = isLight ? "rgba(8,8,8,0.72)" : "#A1A1A1";
     ctx.font = "400 14px Inter, sans-serif";
-    ctx.fillText(c.sub, x + 22, 498);
+    ctx.fillText(c.sub, x + 22, 496);
   });
 
-  // Footer strip
-  ctx.fillStyle = isDark ? "rgba(255,255,255,0.6)" : "rgba(23,23,28,0.65)";
-  ctx.font = "500 15px Inter, sans-serif";
+  ctx.fillStyle = isLight ? "rgba(8,8,8,0.58)" : "#A1A1A1";
+  ctx.font = "500 14px Inter, sans-serif";
   ctx.fillText(
-    "Ongole, Andhra Pradesh, India  ·  Building Digital Experiences Beyond Expectations.",
+    "WEBTEAMSERVICES  ·  Building Digital Experiences That Drive Growth.",
     56,
     598
   );
@@ -205,75 +208,62 @@ export function createScreenTexture(kind: ScreenKind): THREE.CanvasTexture {
     return new THREE.CanvasTexture(canvas);
   }
 
-  const isDark =
-    kind === "ai-video" || kind === "software" || kind === "seo" || kind === "mobile";
-
   const grad = ctx.createLinearGradient(0, 0, 768, 1024);
-  if (isDark) {
-    grad.addColorStop(0, "#080C26");
-    grad.addColorStop(0.55, "#171B48");
-    grad.addColorStop(1, "#0B1033");
-  } else {
-    grad.addColorStop(0, "#F8F7FA");
-    grad.addColorStop(0.55, "#E5E0F2");
-    grad.addColorStop(1, "#F5D6C4");
-  }
+  grad.addColorStop(0, "#080808");
+  grad.addColorStop(0.55, "#141414");
+  grad.addColorStop(1, "#2A0B00");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 768, 1024);
 
-  const orb = ctx.createRadialGradient(580, 180, 20, 580, 180, 340);
-  orb.addColorStop(
-    0,
-    isDark ? "rgba(72, 104, 255, 0.45)" : "rgba(81, 69, 205, 0.22)"
-  );
+  const orb = ctx.createRadialGradient(580, 220, 20, 580, 220, 340);
+  orb.addColorStop(0, "rgba(255, 81, 0, 0.45)");
   orb.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = orb;
   ctx.fillRect(0, 0, 768, 1024);
 
-  ctx.fillStyle = isDark ? "rgba(255,255,255,0.85)" : "#17171C";
-  ctx.font = "600 22px Inter, sans-serif";
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "700 22px Space Grotesk, Inter, sans-serif";
   ctx.fillText("WEBTEAMSERVICES", 56, 86);
 
-  ctx.fillStyle = isDark ? "rgba(255,226,181,0.16)" : "rgba(81,69,205,0.12)";
+  ctx.fillStyle = "rgba(255,81,0,0.2)";
   roundRect(ctx, 56, 126, 290, 42, 21);
   ctx.fill();
-  ctx.fillStyle = isDark ? "#FFE2B5" : "#5145CD";
-  ctx.font = "600 18px Inter, sans-serif";
+  ctx.fillStyle = "#FF7020";
+  ctx.font = "600 17px Inter, sans-serif";
   const badgeMap: Record<ScreenKind, string> = {
-    hero: "IT & SOFTWARE SUITE",
+    hero: "MOBILE APP SUITE",
     web: "WEB ARCHITECTURE",
-    seo: "SEO VISIBILITY (DEMO)",
-    app: "APPLICATION SUITE",
+    seo: "SEO VISIBILITY",
+    app: "FLUTTER · REACT NATIVE",
     mobile: "IOS & ANDROID APPS",
-    "ai-video": "AI VIDEO STUDIO",
-    software: "CLOUD ERP & SAAS",
+    ecommerce: "SHOPPING APP",
+    "ai-video": "AI MEDIA",
+    software: "CLOUD SAAS",
     marketing: "GROWTH ENGINE",
   };
   ctx.fillText(badgeMap[kind], 80, 153);
 
-  ctx.fillStyle = isDark ? "#FFFFFF" : "#17171C";
-  ctx.font = "600 54px Plus Jakarta Sans, Inter, sans-serif";
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "600 52px Space Grotesk, Inter, sans-serif";
   const titles: Record<ScreenKind, [string, string]> = {
-    hero: ["Your Vision.", "Our Technology."],
-    web: ["Websites That", "Make an Impact."],
-    seo: ["Be Found.", "Be Chosen."],
-    app: ["Powerful Apps.", "Seamless UX."],
-    mobile: ["Android & iOS", "Experiences."],
+    hero: ["Connected", "Mobile App."],
+    web: ["Websites That", "Drive Growth."],
+    seo: ["Search", "Visibility."],
+    app: ["Android & iOS", "Experiences."],
+    mobile: ["Fluid Native", "Interfaces."],
+    ecommerce: ["Seamless", "Storefronts."],
     "ai-video": ["AI Video", "Production."],
     software: ["Software Built", "Around You."],
-    marketing: ["Turn Attention", "Into Growth."],
+    marketing: ["Turn Attention", "Into Leads."],
   };
   ctx.fillText(titles[kind][0], 56, 248);
+  ctx.fillStyle = "#FF7020";
   ctx.fillText(titles[kind][1], 56, 314);
 
-  ctx.fillStyle = isDark
-    ? "rgba(255, 255, 255, 0.08)"
-    : "rgba(255, 255, 255, 0.72)";
+  ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
   roundRect(ctx, 56, 380, 656, 360, 32);
   ctx.fill();
-  ctx.strokeStyle = isDark
-    ? "rgba(255,255,255,0.18)"
-    : "rgba(23,23,28,0.1)";
+  ctx.strokeStyle = "rgba(255,81,0,0.38)";
   ctx.lineWidth = 2;
   ctx.stroke();
 
@@ -281,43 +271,29 @@ export function createScreenTexture(kind: ScreenKind): THREE.CanvasTexture {
     const heights = [110, 155, 140, 200, 245, 285];
     heights.forEach((h, i) => {
       const barGrad = ctx.createLinearGradient(0, 690 - h, 0, 690);
-      barGrad.addColorStop(0, "#4868FF");
-      barGrad.addColorStop(1, "#5145CD");
+      barGrad.addColorStop(0, "#FF7020");
+      barGrad.addColorStop(1, "#FF5100");
       ctx.fillStyle = barGrad;
       roundRect(ctx, 108 + i * 94, 690 - h, 56, h, 14);
       ctx.fill();
     });
-  } else if (kind === "ai-video") {
-    ctx.strokeStyle = "#FFE2B5";
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.arc(384, 560, 86, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.fillStyle = "#FFFFFF";
-    ctx.beginPath();
-    ctx.moveTo(362, 524);
-    ctx.lineTo(426, 560);
-    ctx.lineTo(362, 596);
-    ctx.closePath();
-    ctx.fill();
   } else {
-    ctx.fillStyle = isDark ? "rgba(72,104,255,0.32)" : "rgba(81,69,205,0.16)";
+    ctx.fillStyle = "rgba(255,81,0,0.28)";
     roundRect(ctx, 92, 420, 280, 128, 22);
     ctx.fill();
-    ctx.fillStyle = isDark ? "rgba(255,226,181,0.22)" : "rgba(245,214,196,0.65)";
+    ctx.fillStyle = "rgba(255,255,255,0.1)";
     roundRect(ctx, 396, 420, 280, 128, 22);
     ctx.fill();
-    ctx.fillStyle = isDark ? "rgba(255,255,255,0.12)" : "rgba(23,23,28,0.08)";
+    ctx.fillStyle = "rgba(255,255,255,0.06)";
     roundRect(ctx, 92, 574, 584, 126, 22);
     ctx.fill();
   }
 
-  ctx.fillStyle = isDark ? "rgba(255,255,255,0.65)" : "rgba(23,23,28,0.7)";
+  ctx.fillStyle = "#A1A1A1";
   ctx.font = "500 20px Inter, sans-serif";
-  ctx.fillText("Ongole · Andhra Pradesh · India", 56, 840);
-  ctx.fillStyle = isDark ? "#FFE2B5" : "#5145CD";
-  ctx.fillText("One Team. Endless Digital Possibilities.", 56, 886);
+  ctx.fillText("Your Vision. Our Technology.", 56, 840);
+  ctx.fillStyle = "#FF7020";
+  ctx.fillText("WEBTEAMSERVICES · Global Delivery", 56, 886);
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;

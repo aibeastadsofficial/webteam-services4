@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <radialGradient id="ecomGlow" cx="0.78" cy="0.24" r="0.6">
+      <stop offset="0%" stop-color="#FF5100" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="#080808"/>
+  <rect width="1200" height="750" fill="url(#ecomGlow)"/>
+  <!-- Storefront Shell -->
+  <rect x="110" y="88" width="980" height="574" rx="30" fill="#121212" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2"/>
+  <rect x="150" y="128" width="160" height="28" rx="14" fill="#FF5100"/>
+  <text x="178" y="147" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="bold">STOREFRONT UI</text>
+  <text x="150" y="210" fill="#FFFFFF" font-family="sans-serif" font-size="38" font-weight="bold">Unified Commerce Platform</text>
+  <text x="150" y="245" fill="#A1A1A1" font-family="sans-serif" font-size="16">Catalog · Smart Cart · Payment Gateway · Live Order Tracking</text>
+  <!-- Product Cards -->
+  <rect x="150" y="288" width="210" height="310" rx="22" fill="#1B1B1B" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="170" y="308" width="170" height="150" rx="16" fill="#262626"/>
+  <circle cx="255" cy="383" r="44" fill="#FF5100" fill-opacity="0.22" stroke="#FF7020" stroke-width="2"/>
+  <rect x="170" y="480" width="120" height="14" rx="7" fill="#FFFFFF"/>
+  <rect x="170" y="508" width="80" height="12" rx="6" fill="#A1A1A1"/>
+  <rect x="170" y="544" width="170" height="34" rx="17" fill="#FF5100"/>
+  <text x="218" y="566" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="bold">Add to Cart</text>
+
+  <rect x="386" y="288" width="210" height="310" rx="22" fill="#1B1B1B" stroke="#FF5100" stroke-opacity="0.5"/>
+  <rect x="406" y="308" width="170" height="150" rx="16" fill="#262626"/>
+  <rect x="442" y="340" width="98" height="86" rx="18" fill="#FF5100"/>
+  <rect x="406" y="480" width="135" height="14" rx="7" fill="#FFFFFF"/>
+  <rect x="406" y="508" width="90" height="12" rx="6" fill="#A1A1A1"/>
+  <rect x="406" y="544" width="170" height="34" rx="17" fill="#FFFFFF"/>
+  <text x="454" y="566" fill="#080808" font-family="sans-serif" font-size="12" font-weight="bold">Quick Checkout</text>
+
+  <!-- Checkout & Order Tracking Drawer -->
+  <rect x="630" y="288" width="410" height="310" rx="24" fill="#0B0B0B" stroke="#FF7020" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="662" y="330" fill="#FF7020" font-family="sans-serif" font-size="13" font-weight="bold">CHECKOUT &amp; ORDER TRACKING</text>
+  <rect x="662" y="356" width="346" height="58" rx="14" fill="#171717"/>
+  <text x="684" y="390" fill="#FFFFFF" font-family="sans-serif" font-size="15">Payment Gateway Verified · TLS 1.3</text>
+  <rect x="662" y="430" width="346" height="58" rx="14" fill="#171717"/>
+  <text x="684" y="464" fill="#A1A1A1" font-family="sans-serif" font-size="15">Inventory Sync · Warehouse API</text>
+  <rect x="662" y="510" width="346" height="52" rx="26" fill="#FF5100"/>
+  <text x="774" y="541" fill="#FFFFFF" font-family="sans-serif" font-size="15" font-weight="bold">Track Live Order</text>
+</svg>
